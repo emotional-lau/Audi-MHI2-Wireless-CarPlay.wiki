@@ -22,6 +22,7 @@
 | Category | Platform & Firmware Train | Status |
 | :--- | :--- | :--- |
 | **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified on real vehicle** (release polish in progress) |
+| **EU Reference Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 **Offline read-only feasibility assessment completed**, confirming strong architectural parity with CN P0916 (Tegra MHI2, `uap0`, and AirPlay `210.81` with highly reusable core logic); however, actual porting and on-car testing have not started yet, and support remains TBD (no ETA) |
 | **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |
 | **Non-Tegra / Other Platforms** | Qualcomm `MHI2Q_*`, early `MHIG_*`, Technisat/Preh `MST2_*`, next-gen `MH2P_*` | ❌ **Not supported (different architecture)** |
 

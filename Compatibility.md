@@ -22,6 +22,7 @@
 | 分类 | 平台与固件特征 | 支持状态 |
 | :--- | :--- | :--- |
 | **当前目标固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P0916`**（MU0916） | ✅ **已完整实车验证**（Release 调试收尾中） |
+| **欧版同源评估样本** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_ER_AU37x_P5089`**（MU1326） | 📋 **仅完成离线只读可行性评估**，确认与国行 P0916 高度同源（同为经典 Tegra MHI2、`uap0` 与 AirPlay `210.81`，核心架构可直接复用）；但尚未开始正式移植与实车验证，具体适配计划未定（无 ETA） |
 | **其他经典 Tegra MHI2** | 同平台其他地区或车型固件（如 `MHI2_ER_*`、`MHI2_US_*`、`MHI2_CN_AUG22_*`、`MHI2_CN_AU57x_*` 等） | ⏳ **适配未定（无 ETA）** |
 | **非经典 MHI2 平台** | 高通 `MHI2Q_*`、早期 `MHIG_*`、Technisat/Preh `MST2_*`、下一代 `MH2P_*` | ❌ **不支持（架构完全不同）** |
 
