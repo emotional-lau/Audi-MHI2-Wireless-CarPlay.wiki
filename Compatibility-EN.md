@@ -1,0 +1,56 @@
+# Compatibility & Prerequisites
+
+**English** | [简体中文](Compatibility)
+
+> [!WARNING]
+> **Disclaimer & Assumption of Risk**
+>
+> This project and its documentation are provided strictly for personal, non-commercial technical study and research, "AS IS" without warranty of any kind. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
+
+---
+
+> [!IMPORTANT]
+> **Current Release Target Notice**
+>
+> - **Releases are still under testing and not yet published.**
+> - **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916). Adaptation for any other firmware is TBD (no ETA).**
+
+---
+
+## 1. Supported & Excluded Platforms
+
+| Category | Platform & Firmware Train | Status |
+| :--- | :--- | :--- |
+| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified on real vehicle** (release polish in progress) |
+| **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |
+| **Non-Tegra / Other Platforms** | Qualcomm `MHI2Q_*`, early `MHIG_*`, Technisat/Preh `MST2_*`, next-gen `MH2P_*` | ❌ **Not supported (different architecture)** |
+
+> [!NOTE]
+> If your car runs another classic Harman Tegra `MHI2_*` firmware and you would like to participate in the community firmware check, feel free to share your vehicle model and full firmware `Train` string in [GitHub Discussions](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/discussions) (no file uploads needed).
+
+---
+
+## 2. Vehicle Prerequisites
+
+To run this wireless CarPlay implementation, the head unit must meet all four baseline requirements:
+
+1. **Factory Onboard Wi‑Fi Access Point Hardware (`uap0`)**
+   - The head unit must have factory onboard Wi‑Fi AP hardware enabled and working. Units without factory Wi‑Fi hardware cannot establish wireless CarPlay.
+2. **Activated, Working OEM Wired Apple CarPlay**
+   - Valid CarPlay activation/FEC and working OEM wired CarPlay with stock `libairplay.so (210.81)`, Bluetooth, and System Integrator components.
+3. **M.I.B. (More Incredible Bash) Installed**
+   - Required for the Green Engineering Menu custom-script entry point and creating a full stock backup before any future installation.
+4. **Paired Classic Bluetooth**
+   - Each iPhone must first be paired with the head unit via standard Bluetooth; initial wireless discovery and Wi‑Fi handover run over an authenticated, encrypted Classic Bluetooth link.
+
+---
+
+## 3. Coexistence Matrix
+
+| OEM Feature / Third-Party Mod | Compatibility | How It Works |
+| :--- | :--- | :--- |
+| **OEM Wired USB CarPlay** | ✅ **100% Preserved** | Wireless sessions register as a separate virtual device; disabling wireless mode or plugging in USB keeps OEM wired CarPlay intact |
+| **OEM Bluetooth (A2DP / HFP)** | ✅ **100% Preserved** | Classic Bluetooth is gracefully released after wireless Wi‑Fi handover and remains fully functional when wireless CarPlay disconnects |
+| **iPhone Cellular Data (4G/5G)** | ✅ **Preserved** | Suppresses the head-unit No-SIM popup when connected to the vehicle AP without interfering with cellular data routing |
+| **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay) (`>= v1.1.15`)** | ✅ **Fully Compatible (Full VC Suite)** | Coexists via chained `LD_PRELOAD` and local `CarplayBus` bridging; **`v1.1.15` or newer is recommended** for out-of-the-box cluster cover art, map projection, RGI arrows, Now Playing, signal bars, and bidirectional call controls |
+| **Stock Head Unit Without Cluster Mod** | ✅ **Supported (Main Screen & Audio)** | Automatically adapts when cluster extensions are absent: center-display CarPlay, all wireless audio channels, and No-SIM suppression run normally |
