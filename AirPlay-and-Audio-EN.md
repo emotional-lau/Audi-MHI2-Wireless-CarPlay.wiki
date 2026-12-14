@@ -10,6 +10,8 @@ Once Bluetooth handover brings the iPhone onto the vehicle Wi‑Fi AP, all sessi
 
 1. **Virtual Wireless Device Hosting (`smartphone_integrator`)**
    - Wireless sessions register under a dedicated virtual device ID cleanly isolated from OEM wired USB CarPlay (`mm-ipod`);
+   - Displays sanitized peer names as `<Device Name> (WiFi)` (falling back to `Wireless CarPlay`, refreshing cleanly on idle phone switch) so wireless and wired entries stay distinguishable in MMI;
+   - Automatically yields via non-OTG virtual device removal (without resetting USB) and pauses wireless discovery/dialing whenever a wired CarPlay USB device attaches, then resumes wireless after unplug debounce (offline-verified, pending on-car test);
    - The stock single-shot attach sequence is split into **virtual attach → HMI discovery window (with one lightweight cold-boot re-attach retry) → fallback connect**, ensuring reliable source icon activation on cold boot and clean state synchronization on manual reconnects;
    - `dio_manager` is launched with our hook library prepended ahead of `libcarplay_hook.so` in `LD_PRELOAD`, preserving full chained compatibility with cluster projection extensions.
 2. **No-SIM Popup Suppression (`connectionmanager`)**
@@ -27,8 +29,9 @@ Stock `libairplay.so (210.81)` was built for wired USB CarPlay and lacks wireles
    - **Cryptographic Primitives**: Standalone C implementation of **SRP-6a, X25519, Ed25519, and HKDF-SHA-512** for initial `Pair-Setup` and subsequent cold-boot `Pair-Verify`;
    - **Zero-Flash Pairing Persistence**: Persists pairing keys and peer identities in an isolated storage store so subsequent cold boots verify and connect automatically without re-pairing;
    - **Control & Event Channel Encryption**: Transparently handles `ChaCha20-Poly1305` encryption/decryption over HTTP control and event sockets above the stock session logic;
-3. **Center Display Video & Input Passthrough**
-   - Decrypts `800×480` H.264 center-display frames directly into the stock OEM decoder/renderer pipeline while forwarding MMI rotary knob and touchpad events back to the iPhone, including cold-boot and live headlight night-mode synchronization.
+3. **Center Display Video, Input Passthrough & Bounded RAM Logging**
+   - Decrypts `800×480` H.264 center-display frames directly into the stock OEM decoder/renderer pipeline while forwarding MMI rotary knob and touchpad events back to the iPhone, including cold-boot and live headlight night-mode synchronization;
+   - Enforces a `512 KiB` single-backup log rotation cap and 60 s rollup for high-frequency encrypted `/command` and `/feedback` traffic (verified on-car to cut log volume by ~**85%** and keep `/ramdisk` usage near `~2%`).
 
 ---
 

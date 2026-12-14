@@ -17,11 +17,11 @@
 ---
 
 ### 1. If end-to-end real-vehicle testing was already completed, why isn't a release published yet?
-Core wireless CarPlay, cardless cold-boot auto-start, the full Virtual Cockpit integration suite, and multi-device generalization passed real-vehicle testing on December 6–7, 2026, followed by a 3 h 23 m continuous full-load drive test. Publishing is currently held only for final stability polish, edge-case refinements (such as wired-USB priority handoff details), and finalizing zero-OEM-binary on-device patching packaging.
+Core wireless CarPlay, cardless cold-boot auto-start, the full Virtual Cockpit integration suite, and multi-device generalization passed real-vehicle testing on December 6–7, 2026, followed by a 3 h 23 m continuous full-load drive test, multi-cycle deep-sleep zero-core-dump Bluetooth shutdown regressions, and on-car verification of `512 KiB` bounded log rotation/rollup. Publishing is held only for final on-car verification of the remaining edge-case items (real peer name display, manual-disconnect dial suppression, and wired-USB priority yield—all offline-verified) plus zero-OEM-binary on-device patching packaging.
 
 ### 2. Is my firmware supported (`MHI2_ER_*`, `MHI2_US_*`, `MHI2Q_*`, `MST2_*`, etc.)?
 - **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916).**
-- **Adaptation for any other classic Tegra `MHI2_*` firmware is TBD (no ETA).**
+- Offline read-only feasibility assessments have been completed for EU `MHI2_ER_AU37x_P5089` (MU1326) and `MHI2_ER_AUG22_K3346 / K3344` (MU1438) without starting porting; **adaptation for all other classic Tegra `MHI2_*` firmwares remains TBD (no ETA).**
 - Qualcomm `MHI2Q_*`, `MHIG_*`, `MST2_*`, and `MH2P_*` use different hardware/software architectures and are **not supported**.
 
 ### 3. Are OEM wired USB CarPlay and OEM Bluetooth preserved?

@@ -32,6 +32,7 @@ This Wiki documents the complete technical implementation of **native wireless A
 | **2026-12-01 ~ 12-02** | Full wireless Virtual Cockpit suite: Now Playing metadata & 1 Hz smooth progress, cellular signal bars, album cover art, 3D turn-by-turn maneuver cards (RGI), call recents/popups/bidirectional call controls, and automatic global timezone + DST sync |
 | **2026-12-06** | **Overall core system & cardless daily auto-start verified on real vehicle**: cardless cold-boot auto-start, standalone GEM control menu, SHA-1 byte-exact clean restore, and 45-minute zero-underrun drive test |
 | **2026-12-07** | **Generalization & multi-device Bluetooth verified on real vehicle**: runtime onboard Wi‑Fi credential/AP discovery, dynamic local Bluetooth address & accessory identity, adaptive free Wi‑Fi Vendor IE slot selection, multi-iPhone scheduling & peer name capture, followed by a **3 h 23 m** continuous full-load drive test |
+| **2026-12-13 ~ 12-14** | **Deep-sleep & longevity polish**: Bluetooth shutdown async lifecycle and strict-alignment hardening passed multi-cycle overnight deep-sleep cold-boot and 45-minute drive regressions with zero new shutdown core dumps; bounded `512 KiB` receiver log rotation & 60 s request rollup verified on-car (~**85%** log size reduction, `/ramdisk ~2%`); MMI real device name display and wired-USB CarPlay priority yield completed offline ARM32 emulation (pending on-car test) |
 
 ---
 

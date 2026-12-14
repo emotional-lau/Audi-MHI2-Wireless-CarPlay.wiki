@@ -41,7 +41,7 @@ Every wrapper validates three independent safety gates before launching any cust
 | :--- | :--- | :--- |
 | **Read-Only Payload Directory (isolated under `/mnt/app`)** | Core runtime payloads, hook library, Wi‑Fi config helper, daemon scripts, and defaults | `/mnt/app` mounts early enough for service startup with ample space and full cardless independence |
 | **Persistent State Directory (isolated under `/mnt/ota`)** | Last-connected peer record and wireless pairing state | Survives in-place payload upgrades cleanly without losing paired device priority |
-| **RAM-Only Live Logging (`/ramdisk`)** | Runtime diagnostic logs and lightweight status flags | **Zero flash wear, zero FAT32 I/O stalls, and zero power-loss corruption risk**; steady-state `/ramdisk` usage is only **`~2%`**, with optional low-frequency snapshot archiving when a dedicated log SD card is inserted |
+| **RAM-Only Live Logging (`/ramdisk`)** | Runtime diagnostic logs and lightweight status flags | **Zero flash wear, zero FAT32 I/O stalls, and zero power-loss corruption risk**; bounded `512 KiB` single-backup rotation plus 60 s high-frequency request rollup (~85% smaller on-car) keep steady-state `/ramdisk` usage around **`~2%`**, with optional low-frequency snapshot archiving when a dedicated log SD card is inserted |
 
 ---
 
