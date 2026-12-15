@@ -10,8 +10,9 @@ Once Bluetooth handover brings the iPhone onto the vehicle Wi‑Fi AP, all sessi
 
 1. **Virtual Wireless Device Hosting (`smartphone_integrator`)**
    - Wireless sessions register under a dedicated virtual device ID cleanly isolated from OEM wired USB CarPlay (`mm-ipod`);
-   - Displays sanitized peer names as `<Device Name> (WiFi)` (falling back to `Wireless CarPlay`, refreshing cleanly on idle phone switch) so wireless and wired entries stay distinguishable in MMI;
-   - Automatically yields via non-OTG virtual device removal (without resetting USB) and pauses wireless discovery/dialing whenever a wired CarPlay USB device attaches, then resumes wireless after unplug debounce (offline-verified, pending on-car test);
+   - Displays sanitized UTF-8 peer names as `<Device Name> (WiFi)` directly on cold-boot insertion (falling back to `Wireless CarPlay`, refreshing cleanly on idle phone switch) so wireless and wired entries stay distinguishable in MMI;
+   - Cleanly separates active vs. passive disconnects (unchecking in MMI stays disconnected with instant reconnect on re-check, while unexpected wireless drops retain automatic recovery);
+   - Automatically yields via non-OTG virtual device removal (without resetting USB) and pauses wireless discovery/dialing whenever a wired CarPlay USB device attaches, then resumes wireless after unplug debounce (verified on real vehicle);
    - The stock single-shot attach sequence is split into **virtual attach → HMI discovery window (with one lightweight cold-boot re-attach retry) → fallback connect**, ensuring reliable source icon activation on cold boot and clean state synchronization on manual reconnects;
    - `dio_manager` is launched with our hook library prepended ahead of `libcarplay_hook.so` in `LD_PRELOAD`, preserving full chained compatibility with cluster projection extensions.
 2. **No-SIM Popup Suppression (`connectionmanager`)**

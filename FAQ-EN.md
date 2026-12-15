@@ -17,7 +17,7 @@
 ---
 
 ### 1. If end-to-end real-vehicle testing was already completed, why isn't a release published yet?
-Core wireless CarPlay, cardless cold-boot auto-start, the full Virtual Cockpit integration suite, and multi-device generalization passed real-vehicle testing on December 6–7, 2026, followed by a 3 h 23 m continuous full-load drive test, multi-cycle deep-sleep zero-core-dump Bluetooth shutdown regressions, and on-car verification of `512 KiB` bounded log rotation/rollup. Publishing is held only for final on-car verification of the remaining edge-case items (real peer name display, manual-disconnect dial suppression, and wired-USB priority yield—all offline-verified) plus zero-OEM-binary on-device patching packaging.
+Core wireless CarPlay, cardless cold-boot auto-start, the full Virtual Cockpit integration suite, and multi-device generalization passed real-vehicle testing on December 6–7, 2026, followed by a 3 h 23 m continuous full-load drive test, multi-cycle deep-sleep zero-core-dump Bluetooth shutdown regressions, `512 KiB` bounded log rotation/rollup, and December 15 real-vehicle verification of all remaining edge-case items (real UTF-8 peer naming, active vs. passive disconnect separation, and wired-USB priority yield). The only remaining step before publishing the first CN `P0916` `Pre-release` is building and on-car verifying the **zero-OEM-binary on-device patcher & clean standalone MFi helper packaging**.
 
 ### 2. Is my firmware supported (`MHI2_ER_*`, `MHI2_US_*`, `MHI2Q_*`, `MST2_*`, etc.)?
 - **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916).**

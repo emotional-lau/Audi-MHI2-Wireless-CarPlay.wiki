@@ -51,7 +51,7 @@ To run this wireless CarPlay implementation, the head unit must meet all four ba
 
 | OEM Feature / Third-Party Mod | Compatibility | How It Works |
 | :--- | :--- | :--- |
-| **OEM Wired USB CarPlay** | ✅ **100% Preserved** | Wireless sessions register as a separate virtual device; disabling wireless mode leaves OEM wired CarPlay untouched, and plugging in a CarPlay USB cable automatically yields wireless without resetting USB then resumes wireless after unplug debounce (offline-verified, pending final on-car test) |
+| **OEM Wired USB CarPlay** | ✅ **100% Preserved** | Wireless sessions register as a separate virtual device; disabling wireless mode leaves OEM wired CarPlay untouched, and plugging in a CarPlay USB cable automatically yields wireless without resetting USB then resumes wireless after unplug debounce (verified on real vehicle) |
 | **OEM Bluetooth (A2DP / HFP)** | ✅ **100% Preserved** | Classic Bluetooth is gracefully released after wireless Wi‑Fi handover and remains fully functional when wireless CarPlay disconnects |
 | **iPhone Cellular Data (4G/5G)** | ✅ **Preserved** | Suppresses the head-unit No-SIM popup when connected to the vehicle AP without interfering with cellular data routing |
 | **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay) (`>= v1.1.15`)** | ✅ **Fully Compatible (Full VC Suite)** | Coexists via chained `LD_PRELOAD` and local `CarplayBus` bridging; **`v1.1.15` or newer is recommended** for out-of-the-box cluster cover art, map projection, RGI arrows, Now Playing, signal bars, and bidirectional call controls |
