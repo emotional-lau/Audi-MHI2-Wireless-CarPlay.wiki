@@ -9,15 +9,15 @@
 
 ---
 
-This Wiki documents the complete technical implementation of **native wireless Apple CarPlay** on the classic Audi **MHI2 (`MHI2_CN_AU37x_P0916` / MU0916, NVIDIA Tegra, QNX 6.5 ARM32)** head unit—reusing onboard Bluetooth, the factory Wi‑Fi access point (`uap0`), and stock `libairplay.so (210.81)`. Without touching system-level boot partitions or replacing OEM Wi‑Fi drivers, the design delivers cardless cold-boot auto-start, full wireless Audi Virtual Cockpit integration, and 100% byte-accurate reversible restoration back to OEM stock state, while preserving OEM wired USB CarPlay and Bluetooth telephony/audio.
+This Wiki documents the complete technical implementation of **native wireless Apple CarPlay** on the classic Audi **MHI2 (`MHI2_CN_AU37x_P0916` / MU0916, NVIDIA Tegra, QNX 6.5 ARM32)** head unit—reusing onboard Bluetooth, the factory Wi‑Fi access point (`uap0`), and stock `libairplay.so (210.81)`. Without touching system-level boot partitions or replacing OEM Wi‑Fi drivers, the design delivers cardless cold-boot auto-start, full wireless Audi Virtual Cockpit integration, and SHA-1 verified byte-exact OEM binary restoration with clean owned-file removal, while preserving OEM wired USB CarPlay and Bluetooth telephony/audio.
 
 > [!IMPORTANT]
 > **Release Status & Real-Vehicle Verification Timeline**
 >
-> - End-to-end real-vehicle testing—including cardless cold-boot auto-start, the full Virtual Cockpit extension suite, and multi-device generalization—was completed on **December 6–7, 2026** (followed by a **3 h 23 m** continuous full-load drive test with zero disconnects).
-> - **Releases are still under testing and refinement and are not yet published.**
-> - **The upcoming release only targets CN `MHI2_CN_AU37x_P0916`; adaptation for other firmwares is TBD (no ETA).**
-> - Future release packages will distribute **zero OEM binaries**, relying on local on-device patching verified against stock ELF SHA-1 hashes directly on the head unit.
+> - End-to-end real-vehicle testing—including cardless cold-boot auto-start, the full Virtual Cockpit extension suite, and multi-device generalization—was completed on **December 6–7, 2026** (followed by a **3 h 23 m** continuous full-load drive test), and the **zero-OEM-binary on-device patching installer** with standalone MFi helpers completed closed-loop on-car verification on **December 16, 2026**.
+> - **The next update will publish the first public `Pre-release` for CN `MHI2_CN_AU37x_P0916`** (only final third-party audio codec license compliance and release packaging checks remain).
+> - **This upcoming pre-release only targets CN `MHI2_CN_AU37x_P0916`; adaptation for other firmwares is TBD (no ETA).**
+> - Release packages distribute **zero OEM binaries**, relying on local on-device patching verified against stock ELF SHA-1 hashes directly on the head unit (already verified end-to-end on real vehicle).
 
 ---
 
@@ -33,7 +33,8 @@ This Wiki documents the complete technical implementation of **native wireless A
 | **2026-12-06** | **Overall core system & cardless daily auto-start verified on real vehicle**: cardless cold-boot auto-start, standalone GEM control menu, SHA-1 byte-exact clean restore, and 45-minute zero-underrun drive test |
 | **2026-12-07** | **Generalization & multi-device Bluetooth verified on real vehicle**: runtime onboard Wi‑Fi credential/AP discovery, dynamic local Bluetooth address & accessory identity, adaptive free Wi‑Fi Vendor IE slot selection, multi-iPhone scheduling & peer name capture, followed by a **3 h 23 m** continuous full-load drive test |
 | **2026-12-13 ~ 12-14** | **Deep-sleep & longevity polish**: Bluetooth shutdown async lifecycle and strict-alignment hardening passed multi-cycle overnight deep-sleep cold-boot and 45-minute drive regressions with zero new shutdown core dumps; bounded `512 KiB` receiver log rotation & 60 s request rollup verified on-car (~**85%** log size reduction, `/ramdisk ~2%`) |
-| **2026-12-15** | **All planned CN P0916 core features verified on real vehicle**: Real UTF-8 peer naming (`<Device Name> (WiFi)` on cold-boot insertion), clean active vs. passive disconnect separation (MMI uncheck stays disconnected, instant reconnect on re-check, unexpected drops auto-recover), and **wired-USB CarPlay priority yield** (yielding without USB reset and resuming wireless after unplug debounce) all passed real-vehicle testing (`/ramdisk ~2%`, zero new core dumps, zero steady-state underruns); moving to zero-OEM-binary on-device patcher & standalone MFi helper packaging |
+| **2026-12-15** | **All planned CN P0916 core features verified on real vehicle**: Real UTF-8 peer naming (`<Device Name> (WiFi)` on cold-boot insertion), clean active vs. passive disconnect separation (MMI uncheck stays disconnected, instant reconnect on re-check, unexpected drops auto-recover), and **wired-USB CarPlay priority yield** (yielding without USB reset and resuming wireless after unplug debounce) all passed real-vehicle testing (`/ramdisk ~2%`, zero new core dumps, zero steady-state underruns) |
+| **2026-12-16** | **Zero-OEM-binary on-device patching installer verified end-to-end on real vehicle**: Standalone original MFi helpers and the on-device delta patcher passed in-place upgrade, wired USB switchover, SHA-1 verified byte-exact restoration of all three OEM binaries with owned-file and GEM removal, fresh install from stock with cardless cold-boot auto-start, and candidate pre-check & upgrade (~797 KB package, zero OEM binaries, `/ramdisk ~2%`, zero new core dumps); the **next update** will publish the first CN `P0916` `Pre-release` after final third-party audio codec license compliance and packaging checks |
 
 ---
 
@@ -54,15 +55,15 @@ This Wiki documents the complete technical implementation of **native wireless A
 | [Bluetooth & Wi‑Fi Handover](Bluetooth-and-WiFi-Handover-EN) | Multi-device Bluetooth discovery with encrypted ACL gating, onboard MFi signing, runtime credential/identity resolution, adaptive Vendor IE, and silent network supervision |
 | [AirPlay & Audio](AirPlay-and-Audio-EN) | Stock `libairplay.so (210.81)` HAP runtime extension, chained `LD_PRELOAD` hosting, No-SIM popup suppression, and separated AAC-LC / Opus audio relay |
 | [Virtual Cockpit Integration](Virtual-Cockpit-Integration-EN) | Secondary cluster map loopback relay plus unified standard-command wireless iAP2 bridging for metadata, 1 Hz progress, cover art, signal bars, RGI arrows, telephony, and dynamic timezone |
-| [Auto-Start & Clean Restore](Auto-Start-and-Clean-Restore-EN) | Minimal three-service wrapper auto-start, three anti-brick safeguards, split read-only/persistent storage, standalone GEM control page, and SHA-1 byte-exact uninstall |
+| [Auto-Start & Stock Restore](Auto-Start-and-Clean-Restore-EN) | Minimal three-service wrapper auto-start, three anti-brick safeguards, split read-only/persistent storage, standalone GEM control page, and SHA-1 byte-exact OEM binary restore with owned-file cleanup |
 
-### 3. User Guides (Placeholders Ready for Upcoming Release)
+### 3. User Guides (Opening in the Next Update with the Pre-release)
 
 | Page | Status |
 | :--- | :--- |
-| [Installation & Uninstall](Installation-and-Uninstall-EN) | ⏳ Coming Soon — detailed install, upgrade, and clean restore steps once the release is finalized |
-| [GEM Control Menu](GEM-Control-Menu-EN) | ⏳ Coming Soon — overview of the four implemented Green Engineering Menu controls |
-| [FAQ](FAQ-EN) | ⏳ Coming Soon — answers covering firmware scope, coexistence, safety, and licensing |
+| [Installation & Stock Restore](Installation-and-Uninstall-EN) | ⏳ Coming Next Update — full download verification and install/restore steps will be published alongside the `P0916 Pre-release` |
+| [GEM Control Menu](GEM-Control-Menu-EN) | ⏳ Ready & Previewed — overview of the four verified Green Engineering Menu controls |
+| [FAQ](FAQ-EN) | ⏳ Ready & Previewed — answers covering firmware scope, coexistence, safety, and licensing |
 
 ---
 

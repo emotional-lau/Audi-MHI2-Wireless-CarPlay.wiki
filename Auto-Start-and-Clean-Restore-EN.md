@@ -1,4 +1,4 @@
-# Cardless Auto-Start, Anti-Brick Safeguards & Byte-Exact Restore
+# Cardless Auto-Start, Anti-Brick Safeguards & OEM Stock Restore
 
 **English** | [简体中文](Auto-Start-and-Clean-Restore)
 
@@ -9,7 +9,7 @@
 
 ---
 
-To provide **cardless cold-boot auto-start** alongside **minimal flash exposure** and **100% reversible stock restoration**, the runtime and installer follow four strict principles: minimal touchpoints, isolated storage, three-layer fail-safe guards, and SHA-1 verified reverse-order cleanup.
+To provide **cardless cold-boot auto-start** alongside **minimal flash exposure** and **SHA-1 verified byte-exact OEM binary restoration**, the runtime and installer follow four strict principles: minimal touchpoints, isolated storage, three-layer fail-safe guards, and SHA-1 verified reverse-order cleanup.
 
 ---
 
@@ -56,15 +56,15 @@ A single standalone `.esd` definition under `/mnt/app/eso/hmi/engdefs/` (without
 
 ---
 
-## 5. Transactional Install & SHA-1 Byte-Exact Clean Restore
+## 5. Transactional Install & SHA-1 Byte-Exact OEM Stock Restore
 
 1. **Transactional Install & In-Place Upgrade**
    - Shares one core engine across M.I.B. `Run Custom Script` and SSH CLI;
    - Verifies firmware train (`CachedTrain.txt`) and full SHA-1 manifests before touching flash, snapshots stock originals to SD card prior to installation, stages atomically on the same partition, rolls back automatically via `trap` on error, and restores original partition `ro/rw` mount flags. In-place upgrades preserve the original stock `.orig` baseline.
-2. **Reverse-Order Byte-Exact Restore (`RESTORE`)**
+2. **Reverse-Order Byte-Exact OEM Restore & Owned-File Cleanup (`RESTORE`)**
    - Verifies `.orig` (or SD snapshot) SHA-1 matches the stock baseline, atomically restores all three service executables and re-verifies SHA-1 before removing `.orig` files;
    - Stops the background daemon, clears `/ramdisk` IPC nodes, restores OEM firewall state, and removes only the allocated Wi‑Fi Vendor IE slot;
-   - Deletes the standalone GEM `.esd` and both isolated directories (writing uninstall logs only to SD card), leaving **zero file, directory, or log residue** on the head unit after reboot.
+   - Deletes the standalone GEM `.esd` and both isolated project directories (writing uninstall logs only to SD card), leaving all three OEM binaries restored byte-for-byte and all project-owned files removed after reboot (remembered Wi‑Fi device entries in MMI Connection Manager may persist and are cleanly reused without duplicates on reinstall).
 
 > [!NOTE]
-> **Zero-OEM-Binary Compliance for Future Releases**: When a public release is published, the package will contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally.
+> **Zero-OEM-Binary On-Device Patching (Verified on Real Vehicle 2026-12-16)**: Release packages contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, standalone MFi helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally. The **next update** will publish the first public `Pre-release` for CN `P0916`.

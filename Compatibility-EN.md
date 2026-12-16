@@ -12,8 +12,8 @@
 > [!IMPORTANT]
 > **Current Release Target Notice**
 >
-> - **Releases are still under testing and not yet published.**
-> - **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916). Adaptation for any other firmware is TBD (no ETA).**
+> - **The zero-OEM-binary on-device patching installer completed closed-loop on-car verification on 2026-12-16; the next update will publish the first public `Pre-release` targeting CN `MHI2_CN_AU37x_P0916` (MU0916).**
+> - **This upcoming pre-release only targets CN `MHI2_CN_AU37x_P0916` (MU0916). Adaptation for any other firmware is TBD (no ETA).**
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Category | Platform & Firmware Train | Status |
 | :--- | :--- | :--- |
-| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified on real vehicle** (release polish in progress) |
+| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified on real vehicle** (including zero-OEM-binary on-device installer loop; first `Pre-release` in next update) |
 | **EU Reference Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 **Offline read-only feasibility assessment completed**, confirming strong architectural parity with CN P0916 (Tegra MHI2, `uap0`, and AirPlay `210.81` with highly reusable core logic); however, actual porting and on-car testing have not started yet, and support remains TBD (no ETA) |
 | **EU Earlier-Branch Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AUG22_K3346` / `K3344`** (MU1438) | 📋 **Offline read-only feasibility assessment completed**, confirming the shared Tegra MHI2 / `uap0` / AirPlay `210.81` base and core binary parity across `K3344` and `K3346`, while noting an earlier branch requiring moderate System Integrator adaptation; porting has not started (no ETA) |
 | **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |

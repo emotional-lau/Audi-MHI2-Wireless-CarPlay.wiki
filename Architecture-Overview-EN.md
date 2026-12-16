@@ -42,7 +42,7 @@ flowchart LR
 | **Minimal System Footprint** | System boot managers, `/mnt/system`, `/etc/pf.conf`, and OEM Wi‑Fi drivers remain completely untouched; modifications are isolated to three narrow application wrappers and dedicated directories |
 | **Zero Per-Car Hardcoding** | Vehicle AP credentials, AP activation state, local Bluetooth MAC, accessory identity metadata, and Wi‑Fi Vendor IE slots are all resolved dynamically at runtime |
 | **Zero Degradation of OEM Features** | OEM wired USB CarPlay, OEM Bluetooth HFP/A2DP, and phone 4G/5G cellular data remain 100% intact; disabling wireless mode restores stock behavior immediately |
-| **Clean-Room & Zero-OEM Distribution** | All extension code is independently written in C and POSIX Shell; future release packages will verify stock ELF SHA-1 hashes and patch locally on the head unit with zero OEM binaries distributed |
+| **Clean-Room & Zero-OEM Distribution** | All extension code is independently written in C and POSIX Shell; the real-vehicle-verified installer verifies stock ELF SHA-1 hashes and patches locally on the head unit with zero OEM binaries distributed (`Pre-release` for CN `P0916` coming in the next update) |
 
 ---
 
@@ -58,5 +58,5 @@ flowchart LR
    - Implements wireless HAP pairing (`Pair-Setup` / `Pair-Verify`) and `ChaCha20-Poly1305` control/event encryption on top of stock `libairplay.so (210.81)`, separates voice/navigation (`Opus 16 kHz`) from main media (`AAC-LC 48 kHz`) advertisements, and feeds decoded PCM into the stock audio pipeline using prefill buffering and real-time scheduling priority.
 5. **Virtual Cockpit Wireless Integration ([Details](Virtual-Cockpit-Integration-EN))**
    - Decrypts and loops back the secondary cluster map stream to the cluster renderer, and bridges Now Playing metadata, 1 Hz smooth progress, album cover art, signal bars, 3D RGI maneuver cards, bidirectional telephony controls, and dynamic timezone/DST updates via standard AirPlay HTTP `iAPSendMessage` commands into QNX PPS and local `CarplayBus`.
-6. **Cardless Cold-Boot Auto-Start & Byte-Exact Restore ([Details](Auto-Start-and-Clean-Restore-EN))**
-   - Combines three anti-brick safeguards, split read-only/persistent storage, RAM-only live logging, a standalone GEM control menu, and SHA-1 verified reverse-order uninstallation.
+6. **Cardless Cold-Boot Auto-Start & OEM Stock Restore ([Details](Auto-Start-and-Clean-Restore-EN))**
+   - Combines three anti-brick safeguards, split read-only/persistent storage, RAM-only live logging, a standalone GEM control menu, and SHA-1 byte-exact restoration of the three OEM binaries with full cleanup of project-owned files and the GEM menu entry.

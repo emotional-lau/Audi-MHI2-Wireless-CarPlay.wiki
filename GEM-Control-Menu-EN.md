@@ -1,4 +1,4 @@
-# GEM Green Engineering Menu Control Page (Coming Soon)
+# GEM Green Engineering Menu Control Page (Opening with Next Update)
 
 **English** | [简体中文](GEM-Control-Menu)
 
@@ -12,8 +12,8 @@
 > [!IMPORTANT]
 > **Release Status Notice**
 >
-> - The standalone GEM control page was verified on real hardware on **December 6, 2026**; **releases are still under testing and refinement and are not yet published.**
-> - **The current release only targets CN `MHI2_CN_AU37x_P0916`; adaptation for other firmwares is TBD (no ETA).**
+> - The standalone GEM control page was verified on real hardware on **December 6, 2026**, and the zero-OEM-binary on-device installer passed closed-loop vehicle verification on **December 16, 2026**; **the next update will publish the first public `Pre-release` for CN `MHI2_CN_AU37x_P0916`.**
+> - **This upcoming pre-release only targets CN `MHI2_CN_AU37x_P0916`; adaptation for other firmwares is TBD (no ETA).**
 
 ---
 
