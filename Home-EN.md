@@ -3,9 +3,9 @@
 **English** | [简体中文](Home)
 
 > [!WARNING]
-> **Disclaimer & Assumption of Risk**
+> **Free & Open Source Notice / Disclaimer & Assumption of Risk**
 >
-> This project and its documentation are provided strictly for personal, non-commercial technical study and research, "AS IS" without warranty of any kind. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
+> This project is Free & Open Source Software under **GNU GPLv3** (do not pay for this), provided "AS IS" without warranty of any kind for automotive QNX and wireless CarPlay technical research. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
 
 ---
 
@@ -14,9 +14,9 @@ This Wiki documents the complete technical implementation of **native wireless A
 > [!IMPORTANT]
 > **Release Status & Real-Vehicle Verification Timeline**
 >
-> - End-to-end real-vehicle testing—including cardless cold-boot auto-start, the full Virtual Cockpit extension suite, and multi-device generalization—was completed on **December 6–7, 2026** (followed by a **3 h 23 m** continuous full-load drive test), and the **zero-OEM-binary on-device patching installer** with standalone MFi helpers completed closed-loop on-car verification on **December 16, 2026**.
-> - **The next update will publish the first public `Pre-release` for CN `MHI2_CN_AU37x_P0916`** (only final third-party audio codec license compliance and release packaging checks remain).
-> - **This upcoming pre-release only targets CN `MHI2_CN_AU37x_P0916`; adaptation for other firmwares is TBD (no ETA).**
+> - End-to-end real-vehicle testing—including cardless cold-boot auto-start, the full Virtual Cockpit extension suite, and multi-device generalization—was completed on **December 6–7, 2026** (followed by a **3 h 23 m** continuous full-load drive test), and the **zero-OEM-binary on-device patching installer**, standalone MFi helpers, and **`FAAD2 2.11.4` (`GPL-2.0-or-later` pure-C fixed-point AAC-LC) replacement** completed closed-loop on-car verification on **December 16, 2026**.
+> - **The first public Pre-release [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1) for CN `MHI2_CN_AU37x_P0916` is now published** alongside the full GPLv3 source tree.
+> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` is maintained; adaptation for other classic MHI2 firmwares has no ETA (community Forks and PRs are welcome).
 > - Release packages distribute **zero OEM binaries**, relying on local on-device patching verified against stock ELF SHA-1 hashes directly on the head unit (already verified end-to-end on real vehicle).
 
 ---
@@ -34,7 +34,7 @@ This Wiki documents the complete technical implementation of **native wireless A
 | **2026-12-07** | **Generalization & multi-device Bluetooth verified on real vehicle**: runtime onboard Wi‑Fi credential/AP discovery, dynamic local Bluetooth address & accessory identity, adaptive free Wi‑Fi Vendor IE slot selection, multi-iPhone scheduling & peer name capture, followed by a **3 h 23 m** continuous full-load drive test |
 | **2026-12-13 ~ 12-14** | **Deep-sleep & longevity polish**: Bluetooth shutdown async lifecycle and strict-alignment hardening passed multi-cycle overnight deep-sleep cold-boot and 45-minute drive regressions with zero new shutdown core dumps; bounded `512 KiB` receiver log rotation & 60 s request rollup verified on-car (~**85%** log size reduction, `/ramdisk ~2%`) |
 | **2026-12-15** | **All planned CN P0916 core features verified on real vehicle**: Real UTF-8 peer naming (`<Device Name> (WiFi)` on cold-boot insertion), clean active vs. passive disconnect separation (MMI uncheck stays disconnected, instant reconnect on re-check, unexpected drops auto-recover), and **wired-USB CarPlay priority yield** (yielding without USB reset and resuming wireless after unplug debounce) all passed real-vehicle testing (`/ramdisk ~2%`, zero new core dumps, zero steady-state underruns) |
-| **2026-12-16** | **Zero-OEM-binary on-device patching installer verified end-to-end on real vehicle**: Standalone original MFi helpers and the on-device delta patcher passed in-place upgrade, wired USB switchover, SHA-1 verified byte-exact restoration of all three OEM binaries with owned-file and GEM removal, fresh install from stock with cardless cold-boot auto-start, and candidate pre-check & upgrade (~797 KB package, zero OEM binaries, `/ramdisk ~2%`, zero new core dumps); the **next update** will publish the first CN `P0916` `Pre-release` after final third-party audio codec license compliance and packaging checks |
+| **2026-12-16** | **Zero-OEM-binary installer, `FAAD2` GPLv3 release & `v0.1.0-beta.1` published**: Completed `FAAD2 2.11.4` (pure-C fixed-point AAC-LC) decoder replacement, standalone MFi helpers, and on-device delta patcher verification covering in-place upgrade, wired USB switchover, SHA-1 verified OEM restoration with owned-file/GEM removal, fresh stock install with cardless cold boot, zero-underrun 48 kHz AAC playback, and `certprep.log` export (`/ramdisk ~2%`, zero new core dumps); published full GPLv3 source and five-gate-verified **`v0.1.0-beta.1`** Pre-release (`427,035 B` ZIP, zero OEM binaries) |
 
 ---
 
@@ -57,13 +57,13 @@ This Wiki documents the complete technical implementation of **native wireless A
 | [Virtual Cockpit Integration](Virtual-Cockpit-Integration-EN) | Secondary cluster map loopback relay plus unified standard-command wireless iAP2 bridging for metadata, 1 Hz progress, cover art, signal bars, RGI arrows, telephony, and dynamic timezone |
 | [Auto-Start & Stock Restore](Auto-Start-and-Clean-Restore-EN) | Minimal three-service wrapper auto-start, three anti-brick safeguards, split read-only/persistent storage, standalone GEM control page, and SHA-1 byte-exact OEM binary restore with owned-file cleanup |
 
-### 3. User Guides (Opening in the Next Update with the Pre-release)
+### 3. User Guides (Open Now)
 
-| Page | Status |
+| Page | Summary |
 | :--- | :--- |
-| [Installation & Stock Restore](Installation-and-Uninstall-EN) | ⏳ Coming Next Update — full download verification and install/restore steps will be published alongside the `P0916 Pre-release` |
-| [GEM Control Menu](GEM-Control-Menu-EN) | ⏳ Ready & Previewed — overview of the four verified Green Engineering Menu controls |
-| [FAQ](FAQ-EN) | ⏳ Ready & Previewed — answers covering firmware scope, coexistence, safety, and licensing |
+| [Installation & Stock Restore](Installation-and-Uninstall-EN) | `v0.1.0-beta.1` download & SHA-256 verification, M.I.B./SSH install & upgrade, fail-safe bypass, `RESTORE`, and `DUMP` |
+| [GEM Control Menu](GEM-Control-Menu-EN) | Cardless `=>P0916_WCP<=` menu walkthrough and status output reference |
+| [FAQ](FAQ-EN) | Supported firmwares, wired/VC coexistence, GPLv3 compliance, and troubleshooting |
 
 ---
 
@@ -81,4 +81,4 @@ Protocol research and architectural design referenced the following 6 open-sourc
 Special thanks also go to **Antigravity (AI collaborator)** for continuous technical collaboration across protocol analysis, offline QNX/ARM32 build and emulation testing, audio/protocol architecture refinement, and documentation maintenance.
 
 > [!NOTE]
-> All references above are strictly limited to public protocol specifications and architectural research; all original code in this project is independently implemented from scratch (clean-room) with no third-party GPLv3 source code copied or linked. Copyright belongs exclusively to **@emotional-lau** (`GitHub: @emotional-lau` / `Weibo & Autohome: @emotional_lau`). Unauthorized commercial use or reselling is strictly prohibited.
+> All references above are strictly limited to public protocol specifications and architectural research; all first-party code was written independently (clean-room), integrating only compliant open-source audio codecs `FAAD2` (`GPL-2.0-or-later`) and `libopus` (`BSD-3-Clause`), and released as Free & Open Source Software under **GNU GPLv3** (see `LICENSE` and `THIRD_PARTY_NOTICES.txt` in the main repository). The author has never authorized any paid services or commercial bundles; any redistribution must strictly comply with GNU GPLv3.

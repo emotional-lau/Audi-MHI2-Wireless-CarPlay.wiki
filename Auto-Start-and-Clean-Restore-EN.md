@@ -3,9 +3,9 @@
 **English** | [简体中文](Auto-Start-and-Clean-Restore)
 
 > [!WARNING]
-> **Disclaimer & Assumption of Risk**
+> **Free & Open Source Notice / Disclaimer & Assumption of Risk**
 >
-> This project and its documentation are provided strictly for personal, non-commercial technical study and research, "AS IS" without warranty of any kind. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
+> This project is Free & Open Source Software under **GNU GPLv3** (do not pay for this), provided "AS IS" without warranty of any kind for automotive QNX and wireless CarPlay technical research. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
 
 ---
 
@@ -67,4 +67,4 @@ A single standalone `.esd` definition under `/mnt/app/eso/hmi/engdefs/` (without
    - Deletes the standalone GEM `.esd` and both isolated project directories (writing uninstall logs only to SD card), leaving all three OEM binaries restored byte-for-byte and all project-owned files removed after reboot (remembered Wi‑Fi device entries in MMI Connection Manager may persist and are cleanly reused without duplicates on reinstall).
 
 > [!NOTE]
-> **Zero-OEM-Binary On-Device Patching (Verified on Real Vehicle 2026-12-16)**: Release packages contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, standalone MFi helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally. The **next update** will publish the first public `Pre-release` for CN `P0916`.
+> **Zero-OEM-Binary On-Device Patching (Verified on Real Vehicle 2026-12-16 & Published in `v0.1.0-beta.1`)**: Release packages contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, standalone MFi helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally. The first public Pre-release **`v0.1.0-beta.1`** for CN `P0916` is now live; see [Installation & Stock Restore](Installation-and-Uninstall-EN) for full instructions.

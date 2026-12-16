@@ -3,17 +3,17 @@
 **English** | [简体中文](Compatibility)
 
 > [!WARNING]
-> **Disclaimer & Assumption of Risk**
+> **Free & Open Source Notice / Disclaimer & Assumption of Risk**
 >
-> This project and its documentation are provided strictly for personal, non-commercial technical study and research, "AS IS" without warranty of any kind. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
+> This project is Free & Open Source Software under **GNU GPLv3** (do not pay for this), provided "AS IS" without warranty of any kind for automotive QNX and wireless CarPlay technical research. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
 
 ---
 
 > [!IMPORTANT]
 > **Current Release Target Notice**
 >
-> - **The zero-OEM-binary on-device patching installer completed closed-loop on-car verification on 2026-12-16; the next update will publish the first public `Pre-release` targeting CN `MHI2_CN_AU37x_P0916` (MU0916).**
-> - **This upcoming pre-release only targets CN `MHI2_CN_AU37x_P0916` (MU0916). Adaptation for any other firmware is TBD (no ETA).**
+> - **The first public Pre-release [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1) targeting CN `MHI2_CN_AU37x_P0916` (MU0916) is now live** (zero-OEM-binary on-device patcher verified on-car 2026-12-16).
+> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (MU0916) is maintained. Adaptation for any other firmware has no ETA; community Forks and PRs are welcome.
 
 ---
 
@@ -21,7 +21,7 @@
 
 | Category | Platform & Firmware Train | Status |
 | :--- | :--- | :--- |
-| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified on real vehicle** (including zero-OEM-binary on-device installer loop; first `Pre-release` in next update) |
+| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified & published in [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1)** |
 | **EU Reference Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 **Offline read-only feasibility assessment completed**, confirming strong architectural parity with CN P0916 (Tegra MHI2, `uap0`, and AirPlay `210.81` with highly reusable core logic); however, actual porting and on-car testing have not started yet, and support remains TBD (no ETA) |
 | **EU Earlier-Branch Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AUG22_K3346` / `K3344`** (MU1438) | 📋 **Offline read-only feasibility assessment completed**, confirming the shared Tegra MHI2 / `uap0` / AirPlay `210.81` base and core binary parity across `K3344` and `K3346`, while noting an earlier branch requiring moderate System Integrator adaptation; porting has not started (no ETA) |
 | **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |
@@ -41,7 +41,7 @@ To run this wireless CarPlay implementation, the head unit must meet all four ba
 2. **Activated, Working OEM Wired Apple CarPlay**
    - Valid CarPlay activation/FEC and working OEM wired CarPlay with stock `libairplay.so (210.81)`, Bluetooth, and System Integrator components.
 3. **M.I.B. (More Incredible Bash) Installed**
-   - Required for the Green Engineering Menu custom-script entry point and creating a full stock backup before any future installation.
+   - Required for the Green Engineering Menu custom-script entry point and creating a full stock backup before installation.
 4. **Paired Classic Bluetooth**
    - Each iPhone must first be paired with the head unit via standard Bluetooth; initial wireless discovery and Wi‑Fi handover run over an authenticated, encrypted Classic Bluetooth link.
 

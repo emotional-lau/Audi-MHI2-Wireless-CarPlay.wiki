@@ -3,29 +3,33 @@
 **English** | [简体中文](FAQ)
 
 > [!WARNING]
-> **Disclaimer & Assumption of Risk**
+> **Free & Open Source Notice / Disclaimer & Assumption of Risk**
 >
-> This project and its documentation are provided strictly for personal, non-commercial technical study and research, "AS IS" without warranty of any kind. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
+> - **This project is 100% Free & Open Source Software under GNU GPLv3. The author has NEVER authorized any paid bundle, SD card pack, or paid flashing service — Do not pay for this!**
+> - This project and its documentation are provided under **GNU GPLv3** "AS IS", without warranty of any kind, for automotive QNX and wireless CarPlay technical research. Any modification, flashing, installation, or uninstallation on a vehicle head unit carries inherent risk (including system instability, feature malfunction, data loss, or head-unit damage). **The author (`@emotional-lau`) assumes zero liability for any direct or indirect risk, damage, or loss resulting from referencing, using, installing, flashing, or uninstalling any part of this project. By proceeding with any flashing or installation, you acknowledge and agree that you do so entirely at your own risk; always create a full OEM backup via M.I.B. beforehand.**
 
 ---
 
 > [!IMPORTANT]
-> **Release Status Notice**
+> **Current Release Status: `v0.1.0-beta.1` (Pre-release) Now Live**
 >
-> End-to-end real-vehicle testing was completed on **December 6–7, 2026**, and the zero-OEM-binary on-device patching installer passed closed-loop vehicle verification on **December 16, 2026**; **the next update will publish the first public `Pre-release` targeting CN `MHI2_CN_AU37x_P0916`, while adaptation for other firmwares remains TBD (no ETA).**
+> - The full GPLv3 source tree and first public Pre-release **`v0.1.0-beta.1`** strictly targeting CN **`MHI2_CN_AU37x_P0916` (MU0916)** are now live. Adaptation for other firmwares has no ETA; community Forks and PRs are welcome.
 
 ---
 
-### 1. If end-to-end real-vehicle testing was already completed, why isn't a release published yet?
-Core wireless CarPlay, cardless cold-boot auto-start, the full Virtual Cockpit integration suite, and multi-device generalization passed real-vehicle testing on December 6–7, 2026, followed by a 3 h 23 m continuous full-load drive test, multi-cycle deep-sleep zero-core-dump Bluetooth shutdown regressions, `512 KiB` bounded log rotation/rollup, December 15 edge-case verification (real UTF-8 peer naming, active vs. passive disconnect separation, and wired-USB priority yield), and **December 16 closed-loop real-vehicle verification of the zero-OEM-binary on-device patching installer and standalone MFi helpers** (covering in-place upgrade, SHA-1 stock restore, fresh install from stock, and cardless cold-boot auto-start). Only final third-party audio codec license compliance, third-party notices, and automated release verification checks remain, and **the next update will publish the first public `Pre-release` strictly locked to CN `P0916` stock SHA-1 hashes**.
+### 1. What is included in `v0.1.0-beta.1`, and are there any known low-severity issues?
+- **Verified on real vehicle**: Cardless cold-boot auto-start (`/ramdisk ~2%`), multi-iPhone scheduling with real UTF-8 device naming (`<Device Name> (WiFi)`), clean active vs. passive disconnect separation, wired-USB CarPlay priority yield without USB reset, zero-underrun separated audio (`FAAD2 2.11.4` pure-C fixed-point 48 kHz AAC-LC + 16 kHz Opus), full Virtual Cockpit suite (with `chefranov >= v1.1.15`), cardless GEM control menu (including `certprep.log` export), No-SIM popup suppression, and the zero-OEM-binary on-device patching & SHA-1 restore loop.
+- **Known low-severity items**:
+  1. A few third-party music apps (e.g., NetEase Cloud Music) may occasionally report zeroed total track duration on the cluster during certain packet updates, while Apple Music tracks display normally; audio playback and track skipping are unaffected.
+  2. After an in-place upgrade or USB switchover, an occasional initial session drop recovers on the next dial cycle.
 
 ### 2. Is my firmware supported (`MHI2_ER_*`, `MHI2_US_*`, `MHI2Q_*`, `MST2_*`, etc.)?
-- **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916).**
-- Offline read-only feasibility assessments have been completed for EU `MHI2_ER_AU37x_P5089` (MU1326) and `MHI2_ER_AUG22_K3346 / K3344` (MU1438) without starting porting; **adaptation for all other classic Tegra `MHI2_*` firmwares remains TBD (no ETA).**
+- **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916).** The author only maintains CN `P0916`, and the installer enforces both `CachedTrain.txt` and OEM ELF SHA-1 locks.
+- Offline read-only feasibility assessments were completed for EU `MHI2_ER_AU37x_P5089` (MU1326) and `MHI2_ER_AUG22_K3346 / K3344` (MU1438) without starting porting; **adaptation for all other classic Tegra `MHI2_*` firmwares has no ETA—community Forks and PRs under GPLv3 are welcome.**
 - Qualcomm `MHI2Q_*`, `MHIG_*`, `MST2_*`, and `MH2P_*` use different hardware/software architectures and are **not supported**.
 
 ### 3. Are OEM wired USB CarPlay and OEM Bluetooth preserved?
-Yes, 100%. Wireless CarPlay attaches as a separate virtual device inside System Integrator and gracefully releases Classic Bluetooth once wireless Wi‑Fi CarPlay starts, leaving OEM Bluetooth audio (A2DP) and telephony (HFP) intact.
+Yes, 100%. Wireless CarPlay attaches as a separate virtual device inside System Integrator and gracefully releases Classic Bluetooth once wireless Wi‑Fi CarPlay starts, leaving OEM Bluetooth audio (A2DP) and telephony (HFP) intact. **Plugging in a wired USB CarPlay cable while wireless is running automatically yields wireless without resetting USB and resumes wireless after unplug debounce.** Disabling wireless mode in GEM also restores pure stock wired behavior.
 
 ### 4. Is `chefranov/mhi2-au37x-carplay` required?
 It is not strictly required for center-display wireless CarPlay, audio, or No-SIM suppression, but **`chefranov/mhi2-au37x-carplay >= v1.1.15` is strongly recommended** to unlock the full wireless Virtual Cockpit experience (cluster map, RGI maneuver cards, Now Playing + 1 Hz progress, cover art, signal bars, and bidirectional cluster call controls).
@@ -34,7 +38,20 @@ It is not strictly required for center-display wireless CarPlay, audio, or No-SI
 No. Stock Marvell Wi‑Fi drivers, `/mnt/system`, `/etc/pf.conf`, and system boot managers remain untouched. Additionally, all wrappers inspect `/dev/ooc/startup` at launch and automatically bypass all extensions whenever the unit boots outside `normal` mode (such as SWDL flashing).
 
 ### 6. Can it be completely uninstalled back to OEM stock?
-Yes. The `RESTORE` flow restores all three original OEM service binaries byte-for-byte with SHA-1 verification in reverse order and removes both isolated project directories and the standalone GEM menu entry after reboot (remembered Wi‑Fi device entries in MMI Connection Manager may persist and are cleanly reused without duplicates on reinstall).
+Yes. Running `ACTION.txt=RESTORE` restores all three original OEM service binaries byte-for-byte with SHA-1 verification in reverse order and removes `/mnt/app/p0916_wcp`, `/mnt/ota/p0916_wcp`, and `y_p0916_wcp.esd` after reboot (remembered Wi‑Fi device entries in MMI Connection Manager may persist and are cleanly reused without duplicates on reinstall).
 
-### 7. Can this be used for paid coding/installation services or commercial bundles?
-**No.** All copyrights belong exclusively to `@emotional-lau`. Viewing and discussion are strictly for personal, non-commercial study and research; any unauthorized commercial use, paid installation, or reselling is strictly prohibited. See [LICENSE](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/blob/main/LICENSE).
+### 7. Can this be sold or bundled commercially? (GNU GPLv3 Notice)
+**The author has NEVER authorized any paid bundle, SD card pack, or paid flashing service — Do not pay for this.** All first-party code and scripts are Free & Open Source Software licensed under **GNU GPLv3** (incorporating compliant third-party codecs `FAAD2` `GPL-2.0-or-later` and `libopus` `BSD-3-Clause`; see [LICENSE](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/blob/main/LICENSE) and [THIRD_PARTY_NOTICES.txt](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/blob/main/THIRD_PARTY_NOTICES.txt)). Any redistribution must strictly comply with GNU GPLv3: preserve all copyright and license notices, provide complete corresponding source code to recipients, and never redistribute closed-source binaries or misrepresent official endorsement.
+
+### 8. How do I troubleshoot a failed connection or switching between iPhones?
+1. Make sure the head unit's **onboard Wi‑Fi AP is enabled** (when the AP is off, the daemon waits silently and starts automatically once enabled).
+2. Open GEM `=>P0916_WCP<= -> Show Wireless CarPlay Status` and verify `Config switch : enabled`, `Proc ... : running(patched)`, `Daemon : running`, and `Wi-Fi PSK src : sqlite_verified`.
+3. If you previously unchecked the wireless device in MMI Connection Manager, re-check it to reconnect immediately. When multiple bonded iPhones are in range, the last connected iPhone is prioritized with a 12-second grace fallback to other bonded iPhones.
+
+### 9. What if an upgrade fails or I need an emergency bypass without entering GEM?
+- In-place upgrades snapshot `.prev` and roll back automatically via `trap` on any error;
+- At any time, placing an empty file named **`p0916_wcp_disable`** on the root of any FAT32 SD card or USB drive and rebooting immediately bypasses all extensions back to the stock `.orig` binaries.
+
+### 10. How should I attach logs when reporting a bug?
+- Export sanitized diagnostics using GEM `Export RAM Logs to SD Card` (or create `P0916_WCP_DUMP.TXT` on SD root and run `M.I.B. -> Run Custom Script`) and attach the zipped `P0916_WCP_LOGS/` folder (including `certprep.log` and `diag.txt`) or `P0916_DIAG/wcp-ram-dump-XX.txt` to [GitHub Issues](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/issues).
+- **Never upload OEM EEPROM, FEC, persistent-partition backups, or personal identifiers in public issues.**

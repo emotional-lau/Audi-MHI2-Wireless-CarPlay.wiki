@@ -9,7 +9,7 @@
 - [Virtual Cockpit 仪表无线适配](Virtual-Cockpit-Integration) · [Virtual Cockpit (EN)](Virtual-Cockpit-Integration-EN)
 - [脱卡自启与原厂还原架构](Auto-Start-and-Clean-Restore) · [Auto-Start & Restore (EN)](Auto-Start-and-Clean-Restore-EN)
 
-### 使用手册（下次更新随 Pre-release 开放）/ Release Guides (Next Update)
+### 使用手册 / User Guides
 - [安装与原厂还原](Installation-and-Uninstall) · [Install Guide (EN)](Installation-and-Uninstall-EN)
 - [GEM 绿菜单控制页](GEM-Control-Menu) · [GEM Menu (EN)](GEM-Control-Menu-EN)
 - [常见问题 FAQ](FAQ) · [FAQ (EN)](FAQ-EN)

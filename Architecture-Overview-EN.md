@@ -42,7 +42,7 @@ flowchart LR
 | **Minimal System Footprint** | System boot managers, `/mnt/system`, `/etc/pf.conf`, and OEM Wi‑Fi drivers remain completely untouched; modifications are isolated to three narrow application wrappers and dedicated directories |
 | **Zero Per-Car Hardcoding** | Vehicle AP credentials, AP activation state, local Bluetooth MAC, accessory identity metadata, and Wi‑Fi Vendor IE slots are all resolved dynamically at runtime |
 | **Zero Degradation of OEM Features** | OEM wired USB CarPlay, OEM Bluetooth HFP/A2DP, and phone 4G/5G cellular data remain 100% intact; disabling wireless mode restores stock behavior immediately |
-| **Clean-Room & Zero-OEM Distribution** | All extension code is independently written in C and POSIX Shell; the real-vehicle-verified installer verifies stock ELF SHA-1 hashes and patches locally on the head unit with zero OEM binaries distributed (`Pre-release` for CN `P0916` coming in the next update) |
+| **Clean-Room & Zero-OEM Distribution** | All extension code is independently written in C and POSIX Shell (with compliant open-source codecs `FAAD2` + `libopus`); the real-vehicle-verified `v0.1.0-beta.1` release verifies stock ELF SHA-1 hashes and patches locally on the head unit with zero OEM binaries distributed |
 
 ---
 
