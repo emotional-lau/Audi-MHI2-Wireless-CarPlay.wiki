@@ -12,8 +12,8 @@
 > [!IMPORTANT]
 > **当前 Release 适配声明**
 >
-> - **适用国行 `MHI2_CN_AU37x_P0916`（MU0916）的 [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1) Pre-release 现已发布**（零原厂二进制现场补丁安装器已于 2026-12-16 完成自车闭环验收）。
-> - **维护边界**：作者仅维护国行 `MHI2_CN_AU37x_P0916`（MU0916），其余固件适配计划未定（无 ETA），欢迎社区开发者 Fork 或提交 PR。
+> - **最新公开 Pre-release [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) 现已发布（2026-12-21）**：主线实车验证适配国行 `MHI2_CN_AU37x_P0916`（MU0916），并将离线逐字节核验核心二进制 100% 一致的国行同源固件 `MHI2_CN_AU37x_P1003`（MU0916）纳入安装器白名单。
+> - **维护边界**：作者仅维护国行 `MHI2_CN_AU37x_P0916`（及核心二进制 100% 同源的 `MHI2_CN_AU37x_P1003`），其余固件适配计划未定（无 ETA），欢迎社区开发者 Fork 或提交 PR。
 
 ---
 
@@ -21,7 +21,8 @@
 
 | 分类 | 平台与固件特征 | 支持状态 |
 | :--- | :--- | :--- |
-| **当前目标固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P0916`**（MU0916） | ✅ **已完整实车验证并发布 [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1)** |
+| **当前目标固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P0916`**（MU0916） | ✅ **已完整实车验证并发布 [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)** |
+| **国行同源白名单固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P1003`**（MU0916） | 🧪 **已纳入 [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) 安装器白名单（待社区实车反馈）**：离线逐字节核验确认 5 份核心业务程序与原厂配置依赖和 `P0916` 100% 一致，底层仍严格执行三份原厂 ELF SHA-1 门禁；作者本人暂无 `P1003` 实车，欢迎车主提前用 M.I.B. 做好完整原厂备份后实车测试反馈 |
 | **欧版同源评估样本** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_ER_AU37x_P5089`**（MU1326） | 📋 **仅完成离线只读可行性评估**，确认与国行 P0916 高度同源（同为经典 Tegra MHI2、`uap0` 与 AirPlay `210.81`，核心架构可直接复用）；但尚未开始正式移植与实车验证，具体适配计划未定（无 ETA） |
 | **欧版早支评估样本** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_ER_AUG22_K3346` / `K3344`**（MU1438） | 📋 **仅完成离线只读可行性评估**，确认共享 Tegra MHI2、`uap0` 与 AirPlay `210.81` 底座且 `K3344`/`K3346` 核心二进制一致，但属较早分支、系统集成层需中轻度跨分支适配；目前尚未开工，适配计划未定（无 ETA） |
 | **其他经典 Tegra MHI2** | 同平台其他地区或车型固件（如 `MHI2_ER_*`、`MHI2_US_*`、`MHI2_CN_AUG22_*`、`MHI2_CN_AU57x_*` 等） | ⏳ **适配未定（无 ETA）** |
@@ -54,5 +55,5 @@
 | **原厂有线 USB CarPlay** | ✅ **100% 保留** | 无线虚拟设备与原厂有线 USB 通道隔离运行；停用无线模式不影响原厂有线功能；无线运行中插入 CarPlay USB 数据线会自动无复位让位给原厂有线、拔线防抖冷却后自动恢复无线（已实车验证通过） |
 | **原厂车载蓝牙（A2DP / HFP）** | ✅ **100% 保留** | 无线 CarPlay 会话建连后优雅释放经典蓝牙链路；断开无线 CarPlay 后车机原厂蓝牙功能完整保持 |
 | **4G/5G 手机蜂窝数据上网** | ✅ **正常保留** | 屏蔽车载热点触发的无 SIM 卡错误弹窗，不劫持手机蜂窝流量路由 |
-| **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay)（`>= v1.1.15`）** | ✅ **完全兼容并打通无线全功能** | 通过 `LD_PRELOAD` 链式前置与本地 `CarplayBus` 协议桥接共存；**建议升级至 `v1.1.15` 及以上版本**，可开箱获得 Virtual Cockpit 专辑封面、副屏地图、RGI 箭头、曲目进度、信号格与双向电话全套无线功能 |
+| **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay)（`>= v1.1.15`）** | ✅ **完全兼容并打通无线全功能** | 通过 `LD_PRELOAD` 链式前置与本地 `CarplayBus` 协议桥接共存；**建议升级至 `v1.1.15` 及以上版本（已验证兼容至 `v1.1.17`）**，可开箱获得 Virtual Cockpit 专辑封面、副屏地图、RGI 箭头、曲目进度、信号格与双向电话全套无线功能 |
 | **未安装仪表投屏补丁的纯原厂车机** | ✅ **兼容主屏与音频** | 自动识别仪表插件是否存在：未装仪表补丁时，主屏 CarPlay、全路音频、无 SIM 抑制与原厂基础通道照常工作 |

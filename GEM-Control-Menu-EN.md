@@ -11,9 +11,9 @@
 ---
 
 > [!IMPORTANT]
-> **Current Release Status: `v0.1.0-beta.1` Published**
+> **Current Release Status: `v0.1.0-beta.2` Published**
 >
-> - The standalone GEM control page is now available with **`v0.1.0-beta.1`** (targeting CN **`MHI2_CN_AU37x_P0916`** only; the author only maintains CN `P0916`, and adaptation for other firmwares has no ETA — community Forks/PRs are welcome).
+> - The standalone GEM control page is available with **`v0.1.0-beta.2`** (primary verified target CN **`MHI2_CN_AU37x_P0916`**, plus offline byte-identical sibling **`MHI2_CN_AU37x_P1003`** allowlisted; other firmwares have no ETA — community Forks/PRs are welcome).
 > - Deployed at `/mnt/app/eso/hmi/engdefs/y_p0916_wcp.esd`, this page remains **accessible directly from the Green Engineering Menu even with the SD card removed**, without altering stock `.esd` files or M.I.B. folders.
 
 ---

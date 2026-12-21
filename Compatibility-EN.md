@@ -12,8 +12,8 @@
 > [!IMPORTANT]
 > **Current Release Target Notice**
 >
-> - **The first public Pre-release [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1) targeting CN `MHI2_CN_AU37x_P0916` (MU0916) is now live** (zero-OEM-binary on-device patcher verified on-car 2026-12-16).
-> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (MU0916) is maintained. Adaptation for any other firmware has no ETA; community Forks and PRs are welcome.
+> - **The latest public Pre-release [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) is now live (2026-12-21)**: primary real-vehicle-verified target CN `MHI2_CN_AU37x_P0916` (MU0916), plus offline byte-identical sibling `MHI2_CN_AU37x_P1003` (MU0916) allowlisted in the installer.
+> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (and offline byte-identical sibling `MHI2_CN_AU37x_P1003`) is maintained. Adaptation for any other firmware has no ETA; community Forks and PRs are welcome.
 
 ---
 
@@ -21,7 +21,8 @@
 
 | Category | Platform & Firmware Train | Status |
 | :--- | :--- | :--- |
-| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified & published in [`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1)** |
+| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified & published in [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)** |
+| **CN Sibling Allowlisted** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P1003`** (MU0916) | 🧪 **Allowlisted in [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) (awaiting community on-car feedback)**: Offline byte-for-byte verification confirmed all 5 core OEM ELFs and factory dependencies match `P0916` 100%, and strict 3-ELF SHA-1 locks remain enforced; not yet real-vehicle tested by the author (create a full M.I.B. backup first; feedback welcome) |
 | **EU Reference Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 **Offline read-only feasibility assessment completed**, confirming strong architectural parity with CN P0916 (Tegra MHI2, `uap0`, and AirPlay `210.81` with highly reusable core logic); however, actual porting and on-car testing have not started yet, and support remains TBD (no ETA) |
 | **EU Earlier-Branch Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AUG22_K3346` / `K3344`** (MU1438) | 📋 **Offline read-only feasibility assessment completed**, confirming the shared Tegra MHI2 / `uap0` / AirPlay `210.81` base and core binary parity across `K3344` and `K3346`, while noting an earlier branch requiring moderate System Integrator adaptation; porting has not started (no ETA) |
 | **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |
@@ -54,5 +55,5 @@ To run this wireless CarPlay implementation, the head unit must meet all four ba
 | **OEM Wired USB CarPlay** | ✅ **100% Preserved** | Wireless sessions register as a separate virtual device; disabling wireless mode leaves OEM wired CarPlay untouched, and plugging in a CarPlay USB cable automatically yields wireless without resetting USB then resumes wireless after unplug debounce (verified on real vehicle) |
 | **OEM Bluetooth (A2DP / HFP)** | ✅ **100% Preserved** | Classic Bluetooth is gracefully released after wireless Wi‑Fi handover and remains fully functional when wireless CarPlay disconnects |
 | **iPhone Cellular Data (4G/5G)** | ✅ **Preserved** | Suppresses the head-unit No-SIM popup when connected to the vehicle AP without interfering with cellular data routing |
-| **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay) (`>= v1.1.15`)** | ✅ **Fully Compatible (Full VC Suite)** | Coexists via chained `LD_PRELOAD` and local `CarplayBus` bridging; **`v1.1.15` or newer is recommended** for out-of-the-box cluster cover art, map projection, RGI arrows, Now Playing, signal bars, and bidirectional call controls |
+| **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay) (`>= v1.1.15`)** | ✅ **Fully Compatible (Full VC Suite)** | Coexists via chained `LD_PRELOAD` and local `CarplayBus` bridging; **`v1.1.15` or newer is recommended (verified up to `v1.1.17`)** for out-of-the-box cluster cover art, map projection, RGI arrows, Now Playing, signal bars, and bidirectional call controls |
 | **Stock Head Unit Without Cluster Mod** | ✅ **Supported (Main Screen & Audio)** | Automatically adapts when cluster extensions are absent: center-display CarPlay, all wireless audio channels, and No-SIM suppression run normally |

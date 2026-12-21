@@ -50,7 +50,7 @@ Every wrapper validates three independent safety gates before launching any cust
 A single standalone `.esd` definition under `/mnt/app/eso/hmi/engdefs/` (without altering OEM `.esd` files or polluting M.I.B.'s own folders, and **accessible even with the SD card removed**) provides four maintenance actions:
 
 - **Live Status Overview**: Displays enable/disable state, core process health, connection flags, and `/ramdisk` capacity/usage;
-- **Enable / Disable Wireless Mode**: Dedicated idempotent buttons toggling wireless CarPlay vs. OEM wired mode (preserving No-SIM suppression when wireless mode is disabled);
+- **Enable / Disable Wireless Mode**: Dedicated idempotent buttons toggling wireless CarPlay vs. OEM wired mode (reverting all three service wrappers to stock `.orig` binaries for pure OEM wired mode);
 - **One-Click Sanitized Log Export**: Copies runtime diagnostics from `/ramdisk` to SD card;
 - **Clear Wireless Pairing**: Separated at the bottom of the menu; automatically saves a timestamped backup to SD card if inserted, and intentionally omits one-tap uninstall or reboot buttons to prevent accidental triggers.
 
@@ -67,4 +67,4 @@ A single standalone `.esd` definition under `/mnt/app/eso/hmi/engdefs/` (without
    - Deletes the standalone GEM `.esd` and both isolated project directories (writing uninstall logs only to SD card), leaving all three OEM binaries restored byte-for-byte and all project-owned files removed after reboot (remembered Wi‑Fi device entries in MMI Connection Manager may persist and are cleanly reused without duplicates on reinstall).
 
 > [!NOTE]
-> **Zero-OEM-Binary On-Device Patching (Verified on Real Vehicle 2026-12-16 & Published in `v0.1.0-beta.1`)**: Release packages contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, standalone MFi helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally. The first public Pre-release **`v0.1.0-beta.1`** for CN `P0916` is now live; see [Installation & Stock Restore](Installation-and-Uninstall-EN) for full instructions.
+> **Zero-OEM-Binary On-Device Patching (Verified on Real Vehicle & Published in `v0.1.0-beta.2`)**: Release packages contain **no modified Audi/Harman OEM ELF binaries**—only original libraries, standalone MFi helper tools, compact delta payloads, and an on-device patcher that verifies stock ELF SHA-1 hashes directly on the head unit before synthesizing targets locally. The latest public Pre-release **`v0.1.0-beta.2`** (targeting CN `P0916` and allowlisting offline byte-identical sibling `P1003`) is now live; see [Installation & Stock Restore](Installation-and-Uninstall-EN) for full instructions.

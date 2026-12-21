@@ -11,29 +11,29 @@
 ---
 
 > [!IMPORTANT]
-> **Current Release: `v0.1.0-beta.1` (Pre-release)**
+> **Current Release: `v0.1.0-beta.2` (Pre-release)**
 >
-> - **Target firmware lock**: Strictly targets CN Audi classic Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32) **`MHI2_CN_AU37x_P0916` (MU0916)**. The installer checks both `CachedTrain.txt` and all three stock OEM ELF SHA-1 hashes and refuses any non-matching firmware.
-> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` is maintained by the author; other classic MHI2 firmwares have no ETA (community Forks and PRs are welcome).
-> - **Zero OEM binaries distributed**: The release archive contains zero modified Audi/Harman OEM binaries; targets are synthesized locally on the head unit by `wcp_patch` after verifying stock SHA-1 hashes (verified end-to-end on real vehicle on December 16, 2026).
+> - **Target firmware lock**: Primary real-vehicle-verified target is CN Audi classic Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32) **`MHI2_CN_AU37x_P0916` (MU0916)**; sibling firmware **`MHI2_CN_AU37x_P1003` (MU0916)** (offline byte-for-byte verified to share all 5 core OEM binaries and factory dependencies with `P0916`, not yet on-car tested by the author) is also allowlisted in `CachedTrain.txt`. The installer strictly checks both the `CachedTrain.txt` allowlist and all three stock OEM ELF SHA-1 hashes, refusing any non-matching firmware.
+> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (and offline byte-identical sibling `MHI2_CN_AU37x_P1003`) is maintained by the author; other classic MHI2 firmwares have no ETA (community Forks and PRs are welcome).
+> - **Zero OEM binaries distributed**: The release archive contains zero modified Audi/Harman OEM binaries; targets are synthesized locally on the head unit by `wcp_patch` after verifying stock SHA-1 hashes (`v0.1.0-beta.2` verified end-to-end on real vehicle on December 21, 2026).
 
 ---
 
 ## 1. Download & Integrity Verification
 
-Download the official pre-release from GitHub Releases: **[`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1)**
+Download the official pre-release from GitHub Releases: **[`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)**
 
 | Artifact | Size | Checksum |
 | :--- | :--- | :--- |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip` | `427,035 B` | **ZIP SHA-256**: `ffe1d371c7a1c4bb80ad6118572464d1f786a4cd32cdac6f6ebfdb9d9351d4b4` |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip.sha256` | — | Matches the ZIP SHA-256 above |
-| Bundled `mod/wcp_p0916/manifest.txt` (19 entries) | — | **Manifest SHA-1**: `341f37aa268ace963996aa51fa33670fb1619d59` |
+| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip` | `428,945 B` | **ZIP SHA-256**: `57aabc1a3f38a38a5a8a775022e10c3e43f876618cee213d17d0d1a60a4c93d9` |
+| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip.sha256` | — | Matches the ZIP SHA-256 above |
+| Bundled `mod/wcp_p0916/manifest.txt` (19 entries) | — | **Manifest SHA-1**: `57a8b63500c0153f5b58c3d11c2bba98c3ade24f` |
 
 Verify the download and all 27 extracted payload/doc files before copying to your SD card:
 
 ```powershell
 # Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip
+Get-FileHash -Algorithm SHA256 .\P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip
 ```
 
 ```sh
@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## 2. Preparation
 
-1. **Check prerequisites**: Confirm all requirements in [Compatibility & Prerequisites](Compatibility-EN) (factory Wi‑Fi AP `uap0`, active OEM wired CarPlay, M.I.B. installed, iPhone paired over OEM Classic Bluetooth; `chefranov/mhi2-au37x-carplay >= v1.1.15` is optional but recommended for full Virtual Cockpit integration).
+1. **Check prerequisites**: Confirm all requirements in [Compatibility & Prerequisites](Compatibility-EN) (factory Wi‑Fi AP `uap0`, active OEM wired CarPlay, M.I.B. installed, iPhone paired over OEM Classic Bluetooth; `chefranov/mhi2-au37x-carplay >= v1.1.15` — verified up to `v1.1.17` — is optional but recommended for full Virtual Cockpit integration).
 2. **Create a full M.I.B. OEM backup** and keep it safely stored off-car.
 3. **Prepare a FAT32 SD card**:
    - If your SD card already has a `mod/custom.sh` from another tool, back it up first.
@@ -89,7 +89,7 @@ sha256sum -c SHA256SUMS.txt
    - Fresh install: saves SHA-1 verified stock backups of the three OEM executables to SD **`P0916_WCP_BACKUP/stock/`**;
    - Remounts `/mnt/app` read-write, verifies stock SHA-1 hashes, patches targets locally into a staging folder using `wcp_patch`, and re-verifies target SHA-1 hashes;
    - Installs `/mnt/app/p0916_wcp/`, the three minimal service wrappers (preserving `.orig` stock binaries), and the standalone GEM menu entry `/mnt/app/eso/hmi/engdefs/y_p0916_wcp.esd`;
-   - **In-place upgrade**: preserves existing `.orig` baselines and `/mnt/ota/p0916_wcp/pair/` pairing data while atomically updating binaries and scripts (protected by a `.prev` rollback snapshot);
+   - **In-place upgrade**: preserves existing `.orig` baselines and `/mnt/ota/p0916_wcp/pair/` pairing data while atomically updating binaries and scripts (protected by a `.prev` rollback snapshot). **Upgrading in place from `v0.1.0-beta.1`** requires no uninstall: on first boot the daemon generates a native UUID and auto-cleans any orphan `identity.v1` left by `beta.1` (if you previously clicked `Disable` in GEM, run `Enable Wireless CarPlay (Reboot to apply)` in GEM after upgrading);
    - Syncs and restores `/mnt/app` back to read-only.
 4. Confirm **`P0916 INSTALL: PASS (reboot MMI to start Wireless CarPlay).`**.
 

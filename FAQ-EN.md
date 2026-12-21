@@ -11,20 +11,20 @@
 ---
 
 > [!IMPORTANT]
-> **Current Release Status: `v0.1.0-beta.1` (Pre-release) Now Live**
+> **Current Release Status: `v0.1.0-beta.2` (Pre-release) Now Live**
 >
-> - The full GPLv3 source tree and first public Pre-release **`v0.1.0-beta.1`** strictly targeting CN **`MHI2_CN_AU37x_P0916` (MU0916)** are now live. Adaptation for other firmwares has no ETA; community Forks and PRs are welcome.
+> - The full GPLv3 source tree and latest public Pre-release **`v0.1.0-beta.2`** are now live: primary real-vehicle-verified target CN **`MHI2_CN_AU37x_P0916` (MU0916)**, plus offline byte-identical sibling **`MHI2_CN_AU37x_P1003` (MU0916)** allowlisted. Adaptation for other firmwares has no ETA; community Forks and PRs are welcome.
 
 ---
 
-### 1. What is included in `v0.1.0-beta.1`, and are there any known low-severity issues?
-- **Verified on real vehicle**: Cardless cold-boot auto-start (`/ramdisk ~2%`), multi-iPhone scheduling with real UTF-8 device naming (`<Device Name> (WiFi)`), clean active vs. passive disconnect separation, wired-USB CarPlay priority yield without USB reset, zero-underrun separated audio (`FAAD2 2.11.4` pure-C fixed-point 48 kHz AAC-LC + 16 kHz Opus), full Virtual Cockpit suite (with `chefranov >= v1.1.15`), cardless GEM control menu (including `certprep.log` export), No-SIM popup suppression, and the zero-OEM-binary on-device patching & SHA-1 restore loop.
+### 1. What is included in `v0.1.0-beta.2`, and are there any known low-severity issues?
+- **Verified on real vehicle**: Cardless cold-boot auto-start (`/ramdisk ~2%`), native `wcp_wifi_cfg --gen-uuid` fresh-install pairing (removing `tr` and auto-cleaning orphan `identity.v1` from `beta.1`), serialized concurrent `AirPlayReceiverSessionTearDown` and `mdnsd`-down (`-65563`) dial circuit-breaker hardening, multi-iPhone scheduling with real UTF-8 device naming (`<Device Name> (WiFi)`), clean active vs. passive disconnect separation, wired-USB CarPlay priority yield without USB reset, zero-underrun separated audio (`FAAD2 2.11.4` pure-C fixed-point 48 kHz AAC-LC + 16 kHz Opus), full Virtual Cockpit suite (with `chefranov >= v1.1.15`, verified up to `v1.1.17`), cardless GEM control menu (including `certprep.log` export), No-SIM popup suppression, and the zero-OEM-binary on-device patching & SHA-1 restore loop.
 - **Known low-severity items**:
   1. A few third-party music apps (e.g., NetEase Cloud Music) may occasionally report zeroed total track duration on the cluster during certain packet updates, while Apple Music tracks display normally; audio playback and track skipping are unaffected.
   2. After an in-place upgrade or USB switchover, an occasional initial session drop recovers on the next dial cycle.
 
-### 2. Is my firmware supported (`MHI2_ER_*`, `MHI2_US_*`, `MHI2Q_*`, `MST2_*`, etc.)?
-- **The current release only targets CN `MHI2_CN_AU37x_P0916` (MU0916).** The author only maintains CN `P0916`, and the installer enforces both `CachedTrain.txt` and OEM ELF SHA-1 locks.
+### 2. Is my firmware supported (`MHI2_CN_AU37x_P1003`, `MHI2_ER_*`, `MHI2_US_*`, `MHI2Q_*`, `MST2_*`, etc.)?
+- **The current release targets CN `MHI2_CN_AU37x_P0916` (MU0916) and, starting with `v0.1.0-beta.2`, also allowlists sibling CN `MHI2_CN_AU37x_P1003` (MU0916)** (offline byte-for-byte verification confirmed all 5 core OEM binaries and factory dependencies match `P0916` 100%, and strict 3-ELF SHA-1 locks remain enforced; not yet real-vehicle tested by the author — create a full M.I.B. backup first and feedback is welcome).
 - Offline read-only feasibility assessments were completed for EU `MHI2_ER_AU37x_P5089` (MU1326) and `MHI2_ER_AUG22_K3346 / K3344` (MU1438) without starting porting; **adaptation for all other classic Tegra `MHI2_*` firmwares has no ETA—community Forks and PRs under GPLv3 are welcome.**
 - Qualcomm `MHI2Q_*`, `MHIG_*`, `MST2_*`, and `MH2P_*` use different hardware/software architectures and are **not supported**.
 
@@ -32,7 +32,7 @@
 Yes, 100%. Wireless CarPlay attaches as a separate virtual device inside System Integrator and gracefully releases Classic Bluetooth once wireless Wi‑Fi CarPlay starts, leaving OEM Bluetooth audio (A2DP) and telephony (HFP) intact. **Plugging in a wired USB CarPlay cable while wireless is running automatically yields wireless without resetting USB and resumes wireless after unplug debounce.** Disabling wireless mode in GEM also restores pure stock wired behavior.
 
 ### 4. Is `chefranov/mhi2-au37x-carplay` required?
-It is not strictly required for center-display wireless CarPlay, audio, or No-SIM suppression, but **`chefranov/mhi2-au37x-carplay >= v1.1.15` is strongly recommended** to unlock the full wireless Virtual Cockpit experience (cluster map, RGI maneuver cards, Now Playing + 1 Hz progress, cover art, signal bars, and bidirectional cluster call controls).
+It is not strictly required for center-display wireless CarPlay, audio, or No-SIM suppression, but **`chefranov/mhi2-au37x-carplay >= v1.1.15` (verified up to `v1.1.17`) is strongly recommended** to unlock the full wireless Virtual Cockpit experience (cluster map, RGI maneuver cards, Now Playing + 1 Hz progress, cover art, signal bars, and bidirectional cluster call controls).
 
 ### 5. Does this modify OEM Wi‑Fi drivers or block SWDL firmware updates?
 No. Stock Marvell Wi‑Fi drivers, `/mnt/system`, `/etc/pf.conf`, and system boot managers remain untouched. Additionally, all wrappers inspect `/dev/ooc/startup` at launch and automatically bypass all extensions whenever the unit boots outside `normal` mode (such as SWDL flashing).

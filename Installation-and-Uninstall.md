@@ -11,29 +11,29 @@
 ---
 
 > [!IMPORTANT]
-> **当前发布版本：`v0.1.0-beta.1`（Pre-release）**
+> **当前发布版本：`v0.1.0-beta.2`（Pre-release）**
 >
-> - **唯一适配固件**：国行奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）**`MHI2_CN_AU37x_P0916`（MU0916）**。安装器在车机端严格校验 `CachedTrain.txt` 与三份原厂程序 SHA-1，非目标固件会自动拒绝安装。
-> - **维护边界**：作者本人仅维护国行 `MHI2_CN_AU37x_P0916`，其余经典 MHI2 固件暂无适配计划（无 ETA），欢迎社区开发者 Fork 或提交 PR。
-> - **零原厂二进制分发**：发布包内不含任何改写后的奥迪/哈曼原厂程序，全部补丁均在车机端校验原厂 SHA-1 后由内置 `wcp_patch` 现场合成（2026 年 12 月 16 日已实车闭环验收通过）。
+> - **适配固件与校验锁**：主线实车验证适配国行奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）**`MHI2_CN_AU37x_P0916`（MU0916）**；并将经离线逐字节核验 5 份核心程序与原厂依赖 100% 一致的同源固件 **`MHI2_CN_AU37x_P1003`（MU0916）** 纳入安装器 `CachedTrain.txt` 白名单（作者本人暂无 `P1003` 实车，欢迎做好 M.I.B. 备份后反馈）。安装器严格校验 `CachedTrain.txt` 白名单与三份原厂程序 SHA-1，非目标固件会自动拒绝安装。
+> - **维护边界**：作者本人仅维护国行 `MHI2_CN_AU37x_P0916`（及核心二进制 100% 同源的 `MHI2_CN_AU37x_P1003`），其余经典 MHI2 固件暂无适配计划（无 ETA），欢迎社区开发者 Fork 或提交 PR。
+> - **零原厂二进制分发**：发布包内不含任何改写后的奥迪/哈曼原厂程序，全部补丁均在车机端校验原厂 SHA-1 后由内置 `wcp_patch` 现场合成（已于 2026 年 12 月 21 日完成 `v0.1.0-beta.2` 自车闭环验收）。
 
 ---
 
 ## 一、下载与完整性校验
 
-前往 GitHub Releases 下载官方预发布包：**[`v0.1.0-beta.1`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.1)**
+前往 GitHub Releases 下载官方预发布包：**[`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)**
 
 | 发布文件 | 体积 | 校验值 |
 | :--- | :--- | :--- |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip` | `427,035 B` | **ZIP SHA-256**：`ffe1d371c7a1c4bb80ad6118572464d1f786a4cd32cdac6f6ebfdb9d9351d4b4` |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip.sha256` | — | 与上表一致 |
-| 包内 `mod/wcp_p0916/manifest.txt`（19 项清单） | — | **Manifest SHA-1**：`341f37aa268ace963996aa51fa33670fb1619d59` |
+| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip` | `428,945 B` | **ZIP SHA-256**：`57aabc1a3f38a38a5a8a775022e10c3e43f876618cee213d17d0d1a60a4c93d9` |
+| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip.sha256` | — | 与上表一致 |
+| 包内 `mod/wcp_p0916/manifest.txt`（19 项清单） | — | **Manifest SHA-1**：`57a8b63500c0153f5b58c3d11c2bba98c3ade24f` |
 
 下载并解压后，建议先在电脑端核对压缩包与包内全部 27 个文件的 SHA-256：
 
 ```powershell
 # Windows PowerShell 核对压缩包
-Get-FileHash -Algorithm SHA256 .\P0916-Native-Wireless-CarPlay-v0.1.0-beta.1.zip
+Get-FileHash -Algorithm SHA256 .\P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip
 ```
 
 ```sh
@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## 二、安装前准备
 
-1. **确认前置条件**：请先核对 [固件兼容与前置条件](Compatibility) 中的 4 项条件（原厂车载 Wi‑Fi 热点 `uap0`、已激活可用的原厂有线 USB CarPlay、已安装 M.I.B.、iPhone 已完成原厂经典蓝牙配对；如需要 Virtual Cockpit 仪表地图/曲目/封面/信号格/RGI/双向通话等全套无线扩展，建议提前安装 `chefranov/mhi2-au37x-carplay >= v1.1.15`）。
+1. **确认前置条件**：请先核对 [固件兼容与前置条件](Compatibility) 中的 4 项条件（原厂车载 Wi‑Fi 热点 `uap0`、已激活可用的原厂有线 USB CarPlay、已安装 M.I.B.、iPhone 已完成原厂经典蓝牙配对；如需要 Virtual Cockpit 仪表地图/曲目/封面/信号格/RGI/双向通话等全套无线扩展，建议提前安装 `chefranov/mhi2-au37x-carplay >= v1.1.15`，已验证兼容至 `v1.1.17`）。
 2. **完成 M.I.B. 原厂备份**：强烈建议先通过 M.I.B. 备份原厂固件并妥善留存到电脑。
 3. **准备 FAT32 格式 SD 卡**：
    - 如果 SD 卡根目录原本已存在 `mod/custom.sh`（例如先前安装过其他自定义脚本），请先将其备份到电脑；
@@ -89,7 +89,7 @@ sha256sum -c SHA256SUMS.txt
    - 首次安装时先将三份原厂程序备份到 SD 卡 **`P0916_WCP_BACKUP/stock/`** 并复核 SHA-1；
    - 将 `/mnt/app` 重挂载为可写，先用内置 `wcp_patch` 核验三份原厂程序 SHA-1 后现场合成目标载荷至临时区并再次复核目标 SHA-1；
    - 部署独立隔离目录 `/mnt/app/p0916_wcp/`、三个约十行的业务薄包装入口（保留原厂 `.orig` 基线）以及拔卡可用的独立 GEM 控制页 `/mnt/app/eso/hmi/engdefs/y_p0916_wcp.esd`；
-   - **原地升级**：保留已有 `.orig` 基线与 `/mnt/ota/p0916_wcp/pair/` 持久配对文件，仅原子替换运行时载荷与脚本（升级前先拍摄 `.prev` 快照用于异常回滚，成功后自动清理）；
+   - **原地升级**：保留已有 `.orig` 基线与 `/mnt/ota/p0916_wcp/pair/` 持久配对文件，仅原子替换运行时载荷与脚本（升级前先拍摄 `.prev` 快照用于异常回滚，成功后自动清理）。**从 `v0.1.0-beta.1` 原地升级**无需卸载，首次启动会自动生成配对 UUID 并清理 `beta.1` 遗留的孤儿 `identity.v1`；若先前在 GEM 中执行过 `Disable`，升级后在 GEM 中点一次 `Enable Wireless CarPlay (Reboot to apply)` 并重启即可；
    - 自动 `sync` 并恢复 `/mnt/app` 只读挂载。
 4. 确认屏幕出现 **`P0916 INSTALL: PASS (reboot MMI to start Wireless CarPlay).`**。
 

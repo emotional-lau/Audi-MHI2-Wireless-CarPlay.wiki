@@ -24,8 +24,8 @@ Once Bluetooth handover brings the iPhone onto the vehicle Wi‑Fi AP, all sessi
 
 Stock `libairplay.so (210.81)` was built for wired USB CarPlay and lacks wireless discovery, HAP cryptographic pairing, and wireless audio bridging. Our `LD_PRELOAD` runtime library adds:
 
-1. **Bonjour Discovery & Local Control Triggering**
-   - Detects the iPhone's wireless CarPlay AirPlay service upon Wi‑Fi association and initiates/maintains the local control session;
+1. **Bonjour Discovery, Serialized Teardown & Local Control Triggering**
+   - Detects the iPhone's wireless CarPlay AirPlay service upon Wi‑Fi association and initiates/maintains the local control session, while serializing full `AirPlayReceiverSessionTearDown` calls to prevent concurrent teardown races and pausing dial requests whenever service readiness drops or `mdnsd` stops (`-65563`);
 2. **Wireless HAP Pairing & Encrypted Transport**
    - **Cryptographic Primitives**: Standalone C implementation of **SRP-6a, X25519, Ed25519, and HKDF-SHA-512** for initial `Pair-Setup` and subsequent cold-boot `Pair-Verify`;
    - **Zero-Flash Pairing Persistence**: Persists pairing keys and peer identities in an isolated storage store so subsequent cold boots verify and connect automatically without re-pairing;
