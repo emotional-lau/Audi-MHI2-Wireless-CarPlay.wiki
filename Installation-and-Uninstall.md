@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## 二、安装前准备
 
-1. **确认前置条件**：请先核对 [固件兼容与前置条件](Compatibility) 中的 4 项条件（原厂车载 Wi‑Fi 热点 `uap0`、已激活可用的原厂有线 USB CarPlay、已安装 M.I.B.、iPhone 已完成原厂经典蓝牙配对；如需要 Virtual Cockpit 仪表地图/曲目/封面/信号格/RGI/双向通话等全套无线扩展，建议提前安装 `chefranov/mhi2-au37x-carplay >= v1.1.15`，已验证兼容至 `v1.1.17`）。
+1. **确认前置条件**：请先核对 [固件兼容与前置条件](Compatibility) 中的 4 项条件（原厂车载 Wi‑Fi 热点 `uap0`、已激活可用的原厂有线 USB CarPlay、已安装 M.I.B.、iPhone 已完成原厂经典蓝牙配对；如需要 Virtual Cockpit 仪表地图/曲目/封面/信号格/RGI/双向通话等全套无线扩展，建议提前安装 `chefranov/mhi2-au37x-carplay` `v1.1.15 ~ v1.1.17`；注意 `v1.2.x` 及以上版本已内置实验性原生无线 CarPlay 且尚未验证共存，如需与本项目搭配请勿升级至 `v1.2.x+`，切勿同时启用两套无线 CarPlay）。
 2. **完成 M.I.B. 原厂备份**：强烈建议先通过 M.I.B. 备份原厂固件并妥善留存到电脑。
 3. **准备 FAT32 格式 SD 卡**：
    - 如果 SD 卡根目录原本已存在 `mod/custom.sh`（例如先前安装过其他自定义脚本），请先将其备份到电脑；

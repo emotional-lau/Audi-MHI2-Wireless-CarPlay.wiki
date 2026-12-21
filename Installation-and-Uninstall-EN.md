@@ -45,7 +45,7 @@ sha256sum -c SHA256SUMS.txt
 
 ## 2. Preparation
 
-1. **Check prerequisites**: Confirm all requirements in [Compatibility & Prerequisites](Compatibility-EN) (factory Wi‑Fi AP `uap0`, active OEM wired CarPlay, M.I.B. installed, iPhone paired over OEM Classic Bluetooth; `chefranov/mhi2-au37x-carplay >= v1.1.15` — verified up to `v1.1.17` — is optional but recommended for full Virtual Cockpit integration).
+1. **Check prerequisites**: Confirm all requirements in [Compatibility & Prerequisites](Compatibility-EN) (factory Wi‑Fi AP `uap0`, active OEM wired CarPlay, M.I.B. installed, iPhone paired over OEM Classic Bluetooth; `chefranov/mhi2-au37x-carplay` `v1.1.15 ~ v1.1.17` is optional but recommended for full Virtual Cockpit integration — note that `v1.2.x+` includes experimental built-in native wireless CarPlay and is untested for coexistence; when pairing with this project, do not upgrade to `v1.2.x+` and never enable both wireless CarPlay implementations together).
 2. **Create a full M.I.B. OEM backup** and keep it safely stored off-car.
 3. **Prepare a FAT32 SD card**:
    - If your SD card already has a `mod/custom.sh` from another tool, back it up first.

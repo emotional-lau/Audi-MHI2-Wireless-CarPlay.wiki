@@ -76,7 +76,7 @@
 2. **[korhojoa/mib2-extenders](https://github.com/korhojoa/mib2-extenders)** — MIB2 High（QNX）平台蓝牙服务生命周期管理、Wi‑Fi 热点接入与系统扩展架构实践。
 3. **[luka-dev/mib2q-carplay-rgi](https://github.com/luka-dev/mib2q-carplay-rgi)** — 无线 CarPlay 完整协议阶段设计、Bonjour 控制发现与连接触发、系统集成管理器架构、原厂 AirPlay `210.81` 交互边界，以及 GEM 绿菜单独立控制页与清单化无痕卸载思路。
 4. **[congobg/MHI2Q_WiFi_CarPlay](https://github.com/congobg/MHI2Q_WiFi_CarPlay)** — 基于原厂 `libairplay.so (210.81)` 的无线音频中继思路、音频格式能力声明、麦克风上行方案，以及启动模式旁路与应急禁用防砖护栏思路。
-5. **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay)** — 面向奥迪 MHI2 AU37x 虚拟座舱的仪表 CarPlay 副屏投屏与扩展项目，本方案已与其 `v1.1.15+` 实现链式共存及全部仪表扩展功能的无线化打通。
+5. **[chefranov/mhi2-au37x-carplay](https://github.com/chefranov/mhi2-au37x-carplay)** — 面向奥迪 MHI2 AU37x 虚拟座舱的仪表 CarPlay 副屏投屏与扩展项目，本方案已与其 `v1.1.15 ~ v1.1.17` 实现链式共存及全部仪表扩展功能的无线化打通。
 6. **[Mr-MIBonk/M.I.B._More-Incredible-Bash](https://github.com/Mr-MIBonk/M.I.B._More-Incredible-Bash)** — MIB2 社区维护与绿菜单自定义脚本安装生态基础。
 
 同时特别致谢 **Antigravity（AI 协作伙伴）**：在本项目的协议研究、QNX/ARM32 离线构建与仿真测试设计、音频与协议架构打磨，以及文档梳理维护全过程中提供持续深度的技术协作。
