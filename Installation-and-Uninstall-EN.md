@@ -11,29 +11,28 @@
 ---
 
 > [!IMPORTANT]
-> **Current Release: `v0.1.0-beta.2` (Pre-release)**
+> **Current Release: Official `v1.0.0` (CN Multi-Firmware Debut)**
 >
-> - **Target firmware lock**: Primary real-vehicle-verified target is CN Audi classic Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32) **`MHI2_CN_AU37x_P0916` (MU0916)**; sibling firmware **`MHI2_CN_AU37x_P1003` (MU0916)** (offline byte-for-byte verified to share all 5 core OEM binaries and factory dependencies with `P0916`, not yet on-car tested by the author) is also allowlisted in `CachedTrain.txt`. The installer strictly checks both the `CachedTrain.txt` allowlist and all three stock OEM ELF SHA-1 hashes, refusing any non-matching firmware.
-> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (and offline byte-identical sibling `MHI2_CN_AU37x_P1003`) is maintained by the author; other classic MHI2 firmwares have no ETA (community Forks and PRs are welcome).
-> - **Zero OEM binaries distributed**: The release archive contains zero modified Audi/Harman OEM binaries; targets are synthesized locally on the head unit by `wcp_patch` after verifying stock SHA-1 hashes (`v0.1.0-beta.2` verified end-to-end on real vehicle on December 21, 2026).
+> - **Supported targets & locks**: Officially supports CN **`MHI2_CN_AU37x_P0916` (MU0916)** (plus byte-identical sibling **`MHI2_CN_AU37x_P1003`**) and CN **`MHI2_CN_AUG22_K0730` (MU0729 / `052PROD`)**. The installer strictly checks both the `CachedTrain.txt` allowlist and all three stock OEM ELF SHA-1 hashes, refusing any non-matching firmware.
+> - **Roadmap**: EU firmwares (`AU57x K3663`, `AUG22 K3344/K3346`) and CN `AU57x K1006_2` will be added in future official releases after testing completes, along with single-package multi-firmware support (subject to practical evaluation).
+> - **Zero OEM binaries distributed**: Release archives contain zero modified Audi/Harman OEM binaries; targets are synthesized locally on the head unit by `wcp_patch` after verifying stock SHA-1 hashes.
 
 ---
 
 ## 1. Download & Integrity Verification
 
-Download the official pre-release from GitHub Releases: **[`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)**
+Download the official release from GitHub Releases: **[`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0)** (pick the package matching your firmware)
 
-| Artifact | Size | Checksum |
-| :--- | :--- | :--- |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip` | `428,945 B` | **ZIP SHA-256**: `57aabc1a3f38a38a5a8a775022e10c3e43f876618cee213d17d0d1a60a4c93d9` |
-| `P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip.sha256` | — | Matches the ZIP SHA-256 above |
-| Bundled `mod/wcp_p0916/manifest.txt` (19 entries) | — | **Manifest SHA-1**: `57a8b63500c0153f5b58c3d11c2bba98c3ade24f` |
+| Target Firmware | Artifact | Size | ZIP SHA-256 / Manifest SHA-1 |
+| :--- | :--- | :--- | :--- |
+| **`MHI2_CN_AU37x_P0916` / `P1003`** (MU0916) | `MHI2-Wireless-CarPlay-v1.0.0-P0916-P1003.zip` | `432,458 B` | **ZIP SHA-256**: `2c2086fa6bbec2b1e2fa5ddda49bec605bf9efbf5404183ff87a605c455f9829`<br>**Manifest SHA-1**: `d18f3d91450fde6de1270cdca22b81e13878457a` |
+| **`MHI2_CN_AUG22_K0730`** (MU0729 / `052PROD`) | `MHI2-Wireless-CarPlay-v1.0.0-K0730-052PROD.zip` | `432,471 B` | **ZIP SHA-256**: `6a422d055b2a1202b60fe8decfa0263d081903d5da52872b6c611fd0ea8edb33`<br>**Manifest SHA-1**: `a9f52f1ef7e2d8fe7fb73322ed94f8df5af3b7b5` |
 
 Verify the download and all 27 extracted payload/doc files before copying to your SD card:
 
 ```powershell
-# Windows PowerShell
-Get-FileHash -Algorithm SHA256 .\P0916-Native-Wireless-CarPlay-v0.1.0-beta.2.zip
+# Windows PowerShell (replace filename for your target)
+Get-FileHash -Algorithm SHA256 .\MHI2-Wireless-CarPlay-v1.0.0-P0916-P1003.zip
 ```
 
 ```sh
@@ -49,13 +48,13 @@ sha256sum -c SHA256SUMS.txt
 2. **Create a full M.I.B. OEM backup** and keep it safely stored off-car.
 3. **Prepare a FAT32 SD card**:
    - If your SD card already has a `mod/custom.sh` from another tool, back it up first.
-   - Copy **`mod/custom.sh`** and **`mod/wcp_p0916/`** from the extracted archive into the `mod/` folder on the root of your SD card:
+   - Copy **`mod/custom.sh`** and **`mod/mhi2_wcp/`** from the extracted archive into the `mod/` folder on the root of your SD card:
 
 ```text
 <SD Root>/
 └── mod/
     ├── custom.sh
-    └── wcp_p0916/
+    └── mhi2_wcp/
         ├── ACTION.txt          # Defaults to read-only CHECK
         ├── manifest.txt
         ├── wcp_installer.sh
@@ -68,30 +67,30 @@ sha256sum -c SHA256SUMS.txt
 
 ---
 
-## 3. Standard Installation via M.I.B. Green Menu
+## 3. Standard Installation & Lossless Upgrade via M.I.B. Green Menu
 
 > [!TIP]
-> The release archive sets `mod/wcp_p0916/ACTION.txt` to read-only **`CHECK`** by default so running it the first time makes zero flash changes.
+> The release archive sets `mod/mhi2_wcp/ACTION.txt` to read-only **`CHECK`** by default so running it the first time makes zero flash changes.
 
 ### 1. Read-Only Pre-Flight Check (`CHECK`)
-1. Insert the SD card into **SD1**, open the Engineering Menu, and run **`M.I.B. -> Run Custom Script`**.
+1. Insert the SD card into **SD1**, open the Engineering Menu, and run **`M.I.B. -> Advanced Settings -> Run Custom Script`**.
 2. Wait for completion and verify the output shows:
    - `Firmware train lock : PASS (...)`
    - `Install state : stock` (fresh install) or `installed` (in-place upgrade)
    - `Package files : PASS`
-   - `P0916 CHECK: PASS`
-3. The check also logs `chefranov/mhi2-au37x-carplay` coexistence status (`libcarplay_hook.so` / `coverart_hook.jar`) and writes a sanitized log to `P0916_DIAG/wcp-installer-XX.log`. Do not proceed if `CHECK` reports an `ERROR`.
+   - `MHI2 WCP CHECK: PASS`
+3. The check also logs `chefranov/mhi2-au37x-carplay` coexistence status (`libcarplay_hook.so` / `coverart_hook.jar`) and writes a sanitized log to `MHI2_WCP_DIAG/wcp-installer-XX.log`. Do not proceed if `CHECK` reports an `ERROR`.
 
 ### 2. On-Device Patching & Installation (`INSTALL`)
-1. Edit `mod/wcp_p0916/ACTION.txt` on the SD card and change the first line from `CHECK` to **`INSTALL`** (plain LF text).
-2. Re-insert into SD1 and run **`M.I.B. -> Run Custom Script`** again.
+1. Edit `mod/mhi2_wcp/ACTION.txt` on the SD card and change the first line from `CHECK` to **`INSTALL`** (plain LF text).
+2. Re-insert into SD1 and run **`M.I.B. -> Advanced Settings -> Run Custom Script`** again.
 3. The transactional installer performs:
-   - Fresh install: saves SHA-1 verified stock backups of the three OEM executables to SD **`P0916_WCP_BACKUP/stock/`**;
+   - Fresh install: saves SHA-1 verified stock backups of the three OEM executables to SD **`MHI2_WCP_BACKUP/stock/`**;
    - Remounts `/mnt/app` read-write, verifies stock SHA-1 hashes, patches targets locally into a staging folder using `wcp_patch`, and re-verifies target SHA-1 hashes;
-   - Installs `/mnt/app/p0916_wcp/`, the three minimal service wrappers (preserving `.orig` stock binaries), and the standalone GEM menu entry `/mnt/app/eso/hmi/engdefs/y_p0916_wcp.esd`;
-   - **In-place upgrade**: preserves existing `.orig` baselines and `/mnt/ota/p0916_wcp/pair/` pairing data while atomically updating binaries and scripts (protected by a `.prev` rollback snapshot). **Upgrading in place from `v0.1.0-beta.1`** requires no uninstall: on first boot the daemon generates a native UUID and auto-cleans any orphan `identity.v1` left by `beta.1` (if you previously clicked `Disable` in GEM, run `Enable Wireless CarPlay (Reboot to apply)` in GEM after upgrading);
+   - Installs `/mnt/app/mhi2_wcp/`, the three minimal service wrappers (preserving `.orig` stock binaries), and the standalone GEM menu entry `/mnt/app/eso/hmi/engdefs/y_mhi2_wcp.esd`;
+   - **Lossless in-place upgrade (from `v0.1.0-beta.1` / `beta.2` / `k0730-052prod-test*`)**: no uninstall needed—preserves existing `.orig` stock baselines, migrates pairing data and settings from `/mnt/ota/p0916_wcp` to `/mnt/ota/mhi2_wcp`, cleans legacy `/mnt/app/p0916_wcp` & `y_p0916_wcp.esd` upon success, and records `/mnt/ota/mhi2_wcp/core_baseline.txt` for opt-in core grabbing;
    - Syncs and restores `/mnt/app` back to read-only.
-4. Confirm **`P0916 INSTALL: PASS (reboot MMI to start Wireless CarPlay).`**.
+4. Confirm **`MHI2 WCP INSTALL: PASS (reboot MMI to start Wireless CarPlay).`**.
 
 ### 3. Remove SD Card & Reboot MMI
 1. Eject the SD card and perform an MMI reboot.
@@ -106,16 +105,16 @@ If SSH is available, you can invoke the exact same installer directly from QNX s
 
 ```sh
 # 1) Read-only check
-/bin/sh /fs/sda0/mod/wcp_p0916/wcp_installer.sh check --pkg-dir /fs/sda0/mod/wcp_p0916 --sd-dir /fs/sda0
+/bin/sh /fs/sda0/mod/mhi2_wcp/wcp_installer.sh check --pkg-dir /fs/sda0/mod/mhi2_wcp --sd-dir /fs/sda0
 
 # 2) Install or in-place upgrade
-/bin/sh /fs/sda0/mod/wcp_p0916/wcp_installer.sh install --pkg-dir /fs/sda0/mod/wcp_p0916 --sd-dir /fs/sda0
+/bin/sh /fs/sda0/mod/mhi2_wcp/wcp_installer.sh install --pkg-dir /fs/sda0/mod/mhi2_wcp --sd-dir /fs/sda0
 
 # 3) Inspect install & coexistence state
-/bin/sh /fs/sda0/mod/wcp_p0916/wcp_installer.sh status --pkg-dir /fs/sda0/mod/wcp_p0916 --sd-dir /fs/sda0
+/bin/sh /fs/sda0/mod/mhi2_wcp/wcp_installer.sh status --pkg-dir /fs/sda0/mod/mhi2_wcp --sd-dir /fs/sda0
 
 # 4) Restore OEM binaries and remove owned files
-/bin/sh /fs/sda0/mod/wcp_p0916/wcp_installer.sh restore --pkg-dir /fs/sda0/mod/wcp_p0916 --sd-dir /fs/sda0
+/bin/sh /fs/sda0/mod/mhi2_wcp/wcp_installer.sh restore --pkg-dir /fs/sda0/mod/mhi2_wcp --sd-dir /fs/sda0
 ```
 
 ---
@@ -123,21 +122,22 @@ If SSH is available, you can invoke the exact same installer directly from QNX s
 ## 5. Fail-Safe Bypass, OEM Restore (`RESTORE`) & Emergency Dump
 
 ### 1. Zero-Flash Fail-Safe Bypass
-- Place an empty file named **`p0916_wcp_disable`** (or uppercase) on the root of any FAT32 SD card or USB drive and reboot the MMI: all three service wrappers immediately bypass extensions and `exec` the stock `.orig` binaries;
+- Place an empty file named **`mhi2_wcp_disable`** (uppercase or legacy `p0916_wcp_disable` also recognized) on the root of any FAT32 SD card or USB drive and reboot the MMI: all three service wrappers immediately bypass extensions and `exec` the stock `.orig` binaries;
 - Whenever the unit boots outside `normal` mode (such as **SWDL** firmware flashing), all wrappers bypass automatically.
 
 ### 2. SHA-1 Byte-Exact OEM Restore & Cleanup (`RESTORE`)
 To uninstall completely back to stock binaries:
-1. Change the first line of `mod/wcp_p0916/ACTION.txt` on the SD card to **`RESTORE`**;
-2. Run **`M.I.B. -> Run Custom Script`** in SD1;
-3. The installer verifies `.orig` (or SD `P0916_WCP_BACKUP/stock/`) SHA-1 hashes, atomically restores `connectionmanager`, `smartphone_integrator`, and `btstack` in reverse order, removes `.orig` backups, stops the daemon, cleans `/ramdisk` files and the allocated Wi‑Fi Vendor IE slot, restores firewall rules, and deletes `y_p0916_wcp.esd`, `/mnt/app/p0916_wcp`, and `/mnt/ota/p0916_wcp`;
-4. Confirm **`P0916 RESTORE: PASS (stock programs restored, reboot MMI).`**, remove the SD card, and reboot the MMI.
+1. Change the first line of `mod/mhi2_wcp/ACTION.txt` on the SD card to **`RESTORE`**;
+2. Run **`M.I.B. -> Advanced Settings -> Run Custom Script`** in SD1;
+3. The installer verifies `.orig` (or SD `MHI2_WCP_BACKUP/stock/` / legacy `P0916_WCP_BACKUP/stock/`) SHA-1 hashes, atomically restores `connectionmanager`, `smartphone_integrator`, and `btstack` in reverse order, removes `.orig` backups, stops the daemon, cleans `/ramdisk` files and the allocated Wi‑Fi Vendor IE slot, restores firewall rules, and removes both new and legacy GEM `.esd` files plus `/mnt/app/{mhi2_wcp,p0916_wcp}` and `/mnt/ota/{mhi2_wcp,p0916_wcp}`;
+4. Confirm **`MHI2 WCP RESTORE: PASS (stock programs restored, reboot MMI).`**, remove the SD card, and reboot the MMI.
 
 > [!NOTE]
 > `RESTORE` restores all three OEM service binaries byte-for-byte and removes all owned directories and the GEM menu entry; previously remembered Wi‑Fi device entries inside MMI Connection Manager may persist, do not affect OEM behavior, and are cleanly reused without duplicates if you reinstall later.
 
-### 3. Emergency RAM Diagnostic Dump (`DUMP`)
-- Create an empty file **`P0916_WCP_DUMP.TXT`** on the SD card root (or set `ACTION.txt` to `DUMP`) and run `M.I.B. -> Run Custom Script` to generate a sanitized snapshot at **`P0916_DIAG/wcp-ram-dump-XX.txt`** (capturing `/ramdisk` state, process list, Wi‑Fi/PF state, all 8 runtime logs including `certprep.log`, and filtered `sloginfo`).
+### 3. Emergency RAM Diagnostic Dump (`DUMP`) & Opt-In Core Grab
+- Create an empty file **`MHI2_WCP_DUMP.TXT`** (or legacy `P0916_WCP_DUMP.TXT`) on the SD card root (or set `ACTION.txt` to `DUMP`) and run `M.I.B. -> Run Custom Script` to generate a sanitized snapshot at **`MHI2_WCP_DIAG/wcp-ram-dump-XX.txt`** (capturing `/ramdisk` state, process list, Wi‑Fi/PF state, runtime logs including `certprep.log`, and filtered `sloginfo`).
+- Regular log exports never include core dumps; for private crash triage, place **`MHI2_WCP_GRAB_CORES.TXT`** on SD root before running GEM `Export RAM Logs to SD Card` (see [GEM Control Menu](GEM-Control-Menu-EN)).
 
 > [!NOTE]
-> See [GEM Control Menu](GEM-Control-Menu-EN) for cardless GEM controls and [Auto-Start & Stock Restore](Auto-Start-and-Clean-Restore-EN) for architectural safeguards.
+> See [GEM Control Menu](GEM-Control-Menu-EN), [Third-Party VC Hooks](Third-Party-VC-Hooks-EN), and [Auto-Start & Stock Restore](Auto-Start-and-Clean-Restore-EN) for further details.

@@ -10,10 +10,10 @@
 ---
 
 > [!IMPORTANT]
-> **Current Release Target Notice**
+> **Current Release Target Notice (Official [`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0))**
 >
-> - **The latest public Pre-release [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) is now live (2026-12-21)**: primary real-vehicle-verified target CN `MHI2_CN_AU37x_P0916` (MU0916), plus offline byte-identical sibling `MHI2_CN_AU37x_P1003` (MU0916) allowlisted in the installer.
-> - **Maintenance scope**: Only CN `MHI2_CN_AU37x_P0916` (and offline byte-identical sibling `MHI2_CN_AU37x_P1003`) is maintained. Adaptation for any other firmware has no ETA; community Forks and PRs are welcome.
+> - **Official Release `v1.0.0` is now live (2026-12-25, CN Multi-Firmware Debut)**: Officially supports CN **`MHI2_CN_AU37x_P0916` (MU0916)** (plus byte-identical sibling **`MHI2_CN_AU37x_P1003`**) and CN **`MHI2_CN_AUG22_K0730` (MU0729 / `052PROD`)**.
+> - **Roadmap**: EU firmware support (`MHI2_ER_AU57x_K3663`, `MHI2_ER_AUG22_K3344 / K3346`) and CN `AU57x K1006_2` will be added in **future official releases once field testing completes**, along with **single-package multi-firmware support (subject to practical evaluation)**. Community Forks and PRs are welcome.
 
 ---
 
@@ -21,11 +21,12 @@
 
 | Category | Platform & Firmware Train | Status |
 | :--- | :--- | :--- |
-| **Current Target** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) | ✅ **Fully verified & published in [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)** |
-| **CN Sibling Allowlisted** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P1003`** (MU0916) | 🧪 **Allowlisted in [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) (awaiting community on-car feedback)**: Offline byte-for-byte verification confirmed all 5 core OEM ELFs and factory dependencies match `P0916` 100%, and strict 3-ELF SHA-1 locks remain enforced; not yet real-vehicle tested by the author (create a full M.I.B. backup first; feedback welcome) |
-| **EU Reference Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 **Offline read-only feasibility assessment completed**, confirming strong architectural parity with CN P0916 (Tegra MHI2, `uap0`, and AirPlay `210.81` with highly reusable core logic); however, actual porting and on-car testing have not started yet, and support remains TBD (no ETA) |
-| **EU Earlier-Branch Assessment** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_ER_AUG22_K3346` / `K3344`** (MU1438) | 📋 **Offline read-only feasibility assessment completed**, confirming the shared Tegra MHI2 / `uap0` / AirPlay `210.81` base and core binary parity across `K3344` and `K3346`, while noting an earlier branch requiring moderate System Integrator adaptation; porting has not started (no ETA) |
-| **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., `MHI2_ER_*`, `MHI2_US_*`, `MHI2_CN_AUG22_*`, `MHI2_CN_AU57x_*`) | ⏳ **Adaptation TBD (no ETA)** |
+| **CN AU37x (8V A3/S3/RS3)** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU37x_P0916`** (MU0916) & sibling **`MHI2_CN_AU37x_P1003`** (MU0916) | ✅ **Officially Supported ([`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0))**: `MHI2-Wireless-CarPlay-v1.0.0-P0916-P1003.zip` (`P1003` offline byte-verified 100% identical across all 5 core OEM ELFs; strict 3-ELF SHA-1 locks enforced) |
+| **CN AUG22 (B9 A4L/A5/Q5, 4M Q7)** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AUG22_K0730`** (MU0729 / `052PROD`) | ✅ **Officially Supported ([`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0))**: `MHI2-Wireless-CarPlay-v1.0.0-K0730-052PROD.zip` (real-vehicle verified `1024×480` center screen & audio; excludes `053PROD`) |
+| **CN AU57x (C7.5 A6L/A7)** | Classic Audi Harman MHI2 (NVIDIA Tegra, QNX 6.5 ARM32): **`MHI2_CN_AU57x_K1006_2`** (MU1005) | 🧪 **Experimental Testing**: Separate test Pre-release published; pending real-vehicle feedback |
+| **EU Firmwares (AU57x / AUG22)** | **`MHI2_ER_AU57x_K3663`** (MU1425), **`MHI2_ER_AUG22_K3344 / K3346`** (MU1438) | 🧪 **Experimental Testing**: Separate test Pre-releases published; planned for next official release after testing completes |
+| **EU Reference Assessment** | **`MHI2_ER_AU37x_P5089`** (MU1326) | 📋 Offline read-only feasibility assessment completed; porting not started |
+| **Other Classic Tegra MHI2** | Other regions or models on Tegra MHI2 (e.g., other `MHI2_ER_*`, `MHI2_US_*`) | ⏳ **Adaptation TBD (no ETA; community Forks/PRs welcome)** |
 | **Non-Tegra / Other Platforms** | Qualcomm `MHI2Q_*`, early `MHIG_*`, Technisat/Preh `MST2_*`, next-gen `MH2P_*` | ❌ **Not supported (different architecture)** |
 
 > [!NOTE]

@@ -1,4 +1,4 @@
-# Audi MHI2 CN P0916 原生无线 CarPlay 技术实现 Wiki
+# Audi MHI2 原生无线 CarPlay 技术实现 Wiki
 
 [English](Home-EN) | **简体中文**
 
@@ -9,15 +9,14 @@
 
 ---
 
-本 Wiki 系统梳理奥迪经典 **MHI2（`MHI2_CN_AU37x_P0916` / MU0916，NVIDIA Tegra，QNX 6.5 ARM32）** 车机平台上原生无线 Apple CarPlay 的完整技术实现路径——在不改动系统底软、不替换原厂网卡驱动的前提下，复用车载蓝牙、车载 Wi‑Fi 热点（`uap0`）与原厂 `libairplay.so (210.81)`，实现脱卡冷启动开机自启、Virtual Cockpit 仪表无线全套件适配，以及按 SHA-1 逐字节还原原厂核心程序并清理全部自有文件与菜单项，同时完整保留原厂有线 USB CarPlay 与蓝牙通话/音频通路。
+本 Wiki 系统梳理奥迪经典 **Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）** 车机平台上原生无线 Apple CarPlay 的完整技术实现路径——在不改动系统底软、不替换原厂网卡驱动的前提下，复用车载蓝牙、车载 Wi‑Fi 热点（`uap0`）与原厂 `libairplay.so (210.81)`，实现脱卡冷启动开机自启、Virtual Cockpit 仪表无线全套件适配，以及按 SHA-1 逐字节还原原厂核心程序并清理全部自有文件与菜单项，同时完整保留原厂有线 USB CarPlay 与蓝牙通话/音频通路。
 
 > [!IMPORTANT]
-> **当前发布状态与整体测试时间说明**
+> **当前发布状态：正式版 [`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0) 现已发布（CN 国行多固件首发）**
 >
-> - 本项目已于 **2026 年 12 月 6–7 日**完成整体功能、脱卡冷启动自启、Virtual Cockpit 仪表全套件与多设备通用化的完整实车测试（含 **3 小时 23 分**连续高负载长测），于 **2026 年 12 月 16 日**完成**零原厂二进制车机端现场补丁安装器**、独立 MFi 组件及 **`FAAD2 2.11.4`（GPLv2+ 纯 C 定点 AAC-LC）替换**的自车闭环实测，并于 **2026 年 12 月 21 日**完成 **`v0.1.0-beta.2`** 全新配对路径与并发拆流加固的实车全线验收。
-> - **最新公开 Pre-release [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) 现已发布**（GPLv3 完整源码亦已同步公开）：主线实车验证适配国行 `MHI2_CN_AU37x_P0916`，并纳入经离线逐字节核验核心程序 100% 一致的同源固件 `MHI2_CN_AU37x_P1003` 白名单。
-> - **维护边界**：作者本人仅维护国行 `MHI2_CN_AU37x_P0916`（及核心二进制 100% 同源的 `MHI2_CN_AU37x_P1003`），其余经典 MHI2 固件适配计划未定（无 ETA），欢迎社区开发者 Fork 或提交 PR。
-> - 安装包坚持**零原厂二进制分发**原则，通过在车机本地校验原厂文件 SHA-1 后现场合成目标补丁的方式确保版权合规与跨固件防呆（已完成自车闭环验证）。
+> - **本版正式支持固件**：国行 **`MHI2_CN_AU37x_P0916`（MU0916）**（含离线逐字节同源白名单 **`MHI2_CN_AU37x_P1003`**）与国行 **`MHI2_CN_AUG22_K0730`（MU0729 / `052PROD`）**，GPLv3 完整源码亦已同步公开。
+> - **后续版本规划**：EU 欧版固件（`MHI2_ER_AU57x_K3663`、`MHI2_ER_AUG22_K3344 / K3346`，当前实验测试中）与国行 `AU57x K1006_2` 测试版**待社区实车测试结束后将在后续正式版本中加入**；**单一包多固件支持**也将随后续版本**视实际情况而定**评估加入。欢迎社区开发者 Fork 或提交 PR！
+> - 安装包坚持**零原厂二进制分发**原则，通过在车机本地校验原厂文件 SHA-1 后现场合成目标补丁的方式确保版权合规与跨固件防呆。
 
 ---
 
@@ -36,6 +35,7 @@
 | **2026-12-15** | **核心功能与交互边界实车全线收官**：MMI 真实 UTF-8 设备名称显示（`<设备名> (WiFi)`，冷启首次插入直达）、主动/被动断连状态边界（MMI 取消不抢连、重选秒连、被动断连自恢复）与 **USB 有线 CarPlay 优先避让**（插线无复位让位、拔线自动恢复）均完成实车验收（`/ramdisk ~2%`、零新增核心转储、稳态零欠载） |
 | **2026-12-16** | **零原厂二进制现场补丁安装器、`FAAD2` GPLv3 开源与 `v0.1.0-beta.1` 发布**：完成 `FAAD2 2.11.4`（纯 C 定点 AAC-LC）替换、独立 MFi 组件与车机端差分现场补丁引擎的原地升级、USB 有线切换、按 SHA-1 还原三份原厂程序并移除自有文件与 GEM 菜单、纯原厂初装与拔卡冷启直连、48 kHz AAC 零欠载播放与 `certprep.log` 导出全闭环实测（`/ramdisk ~2%`、零新增核心转储）；完成 GPLv3 源码公开、五门禁封包检验（发布包 `427,035 B`，零原厂二进制）并发布首个 Pre-release **`v0.1.0-beta.1`**（因全新安装缺失 `tr` 导致无法生成配对 ID 已暂停下载，请直接使用 `v0.1.0-beta.2`） |
 | **2026-12-21** | **`v0.1.0-beta.2` 实车全线验收与发布**：原生 `wcp_wifi_cfg --gen-uuid` 彻底移除 `tr` 依赖并自动清理 `beta.1` 遗留孤儿 `identity.v1`（针对 Issue #11）；修复并发 `AirPlayReceiverSessionTearDown` 竞态死锁（`TIMEOUT_SHUTDOWN`）与 `mdnsd` 退出后 `-65563` 无效重拨熔断，补充断开诊断埋点与音频中继极端 OOM 2-FD 回收；开放离线逐字节同源的国行 `MHI2_CN_AU37x_P1003`（MU0916）安装器白名单、对齐 GEM `disable.sh` 文案并验证兼容 `chefranov` 至 `v1.1.17`；完成原地升级、`Clear Pair` 全新配对、冷启直连、USB 切换与全路音频零欠载实车验收并通过五门禁封包发布（`428,945 B`，零原厂二进制） |
+| **2026-12-23 ~ 12-25** | **正式版 [`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0) 实车验收与 CN 多固件首发**：修复 `btstack` `EVM_Process` 优先级 1 `MoveList` 竞态崩溃（`priority = 1 -> 2`）；正式合入实车点亮验收通过的国行 `MHI2_CN_AUG22_K0730 (052PROD)` 多固件 Profile 与 `uap_bss_started` 优先热点冷启恢复逻辑；用户可见路径与菜单统一更名为 **`MHI2 Wireless CarPlay` / `mhi2_wcp` / `=>MHI2_WCP<=`** 并实车通过老版无损原地迁移；新增按需增量抓 core（`MHI2_WCP_GRAB_CORES.TXT`）、第三方 VC 补丁 `hooks.d/` 开放接口及 GEM 绿菜单开源防骗声明；同步产出两份五门禁正式安装包并开启 EU / C7.5 社区实验测试 |
 
 ---
 
@@ -46,7 +46,7 @@
 | 页面 | 内容说明 |
 | :--- | :--- |
 | [首页（Home）](Home) | 项目定位、Release 状态说明与实车里程碑时间线 |
-| [固件兼容与前置条件](Compatibility) | `MHI2_CN_AU37x_P0916` / 同源 `P1003` 硬件软件前提、排除平台说明及 `chefranov/mhi2-au37x-carplay` 共存要求 |
+| [固件兼容与前置条件](Compatibility) | 正式支持固件（`P0916`/`P1003`、`K0730 052PROD`）、实验测试与 EU 规划、排除平台说明及 `chefranov/mhi2-au37x-carplay` 共存要求 |
 
 ### 2. 技术实现原理（现已开放）
 
@@ -57,14 +57,15 @@
 | [AirPlay 运行时与全路音频](AirPlay-and-Audio) | 原厂 `libairplay.so (210.81)` 无线 HAP 扩展、`LD_PRELOAD` 链式托管、无 SIM 弹窗抑制与分离式无线音频中继 |
 | [Virtual Cockpit 仪表无线适配](Virtual-Cockpit-Integration) | 仪表副屏地图回环转换，以及复用标准控制通道无线 iAP2 桥接驱动曲目/1 Hz 进度/封面/信号格/RGI 箭头/双向电话与动态时区的实现方式 |
 | [脱卡自启与原厂还原架构](Auto-Start-and-Clean-Restore) | 三业务薄包装与防砖护栏、只读载荷与持久配对分离存储、GEM 绿菜单独立控制页及 SHA-1 逐字节原厂程序还原与自有文件清理机制 |
+| [第三方 VC 补丁对接约定（hooks.d）](Third-Party-VC-Hooks) | 第三方 Virtual Cockpit 仪表补丁的四层对接契约与 `/mnt/ota/mhi2_wcp/hooks.d/*.sh` 生命周期钩子规范 |
 
 ### 3. 安装与使用手册（现已正式开放）
 
 | 页面 | 内容说明 |
 | :--- | :--- |
-| [安装与原厂还原](Installation-and-Uninstall) | `v0.1.0-beta.2` 下载校验、M.I.B. / SSH 安装与原地升级、应急旁路、`RESTORE` 原厂还原与 `DUMP` 导出全流程 |
-| [GEM 绿菜单控制页](GEM-Control-Menu) | 拔卡绿菜单 `=>P0916_WCP<=` 五项按钮操作说明与状态解读 |
-| [常见问题 FAQ](FAQ) | 固件支持范围、有线/仪表共存、GPLv3 合规声明与高频排障问答 |
+| [安装与原厂还原](Installation-and-Uninstall) | `v1.0.0` 下载校验、M.I.B. / SSH 安装与旧版无损升级迁移、应急旁路、`RESTORE` 原厂还原与 `DUMP` 导出全流程 |
+| [GEM 绿菜单控制页](GEM-Control-Menu) | 拔卡绿菜单 `=>MHI2_WCP<=` 五项按钮操作说明、按需抓 core 与状态解读 |
+| [常见问题 FAQ](FAQ) | 多固件支持范围、有线/仪表共存、GPLv3 合规声明与高频排障问答 |
 
 ---
 

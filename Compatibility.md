@@ -10,10 +10,10 @@
 ---
 
 > [!IMPORTANT]
-> **当前 Release 适配声明**
+> **当前 Release 适配声明（正式版 [`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0)）**
 >
-> - **最新公开 Pre-release [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) 现已发布（2026-12-21）**：主线实车验证适配国行 `MHI2_CN_AU37x_P0916`（MU0916），并将离线逐字节核验核心二进制 100% 一致的国行同源固件 `MHI2_CN_AU37x_P1003`（MU0916）纳入安装器白名单。
-> - **维护边界**：作者仅维护国行 `MHI2_CN_AU37x_P0916`（及核心二进制 100% 同源的 `MHI2_CN_AU37x_P1003`），其余固件适配计划未定（无 ETA），欢迎社区开发者 Fork 或提交 PR。
+> - **正式版 `v1.0.0` 现已发布（2026-12-25，CN 国行多固件首发）**：正式支持国行 **`MHI2_CN_AU37x_P0916`（MU0916）**（含同源白名单 **`MHI2_CN_AU37x_P1003`**）与国行 **`MHI2_CN_AUG22_K0730`（MU0729 / `052PROD`）**。
+> - **后续版本规划**：EU 欧版固件（`MHI2_ER_AU57x_K3663`、`MHI2_ER_AUG22_K3344 / K3346`）与国行 `AU57x K1006_2` 测试版**待实车测试结束后将在后续正式版合入**；**单一包多固件支持**也将**视实际情况而定**评估加入。欢迎社区开发者 Fork 或提交 PR。
 
 ---
 
@@ -21,11 +21,12 @@
 
 | 分类 | 平台与固件特征 | 支持状态 |
 | :--- | :--- | :--- |
-| **当前目标固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P0916`**（MU0916） | ✅ **已完整实车验证并发布 [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2)** |
-| **国行同源白名单固件** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P1003`**（MU0916） | 🧪 **已纳入 [`v0.1.0-beta.2`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v0.1.0-beta.2) 安装器白名单（待社区实车反馈）**：离线逐字节核验确认 5 份核心业务程序与原厂配置依赖和 `P0916` 100% 一致，底层仍严格执行三份原厂 ELF SHA-1 门禁；作者本人暂无 `P1003` 实车，欢迎车主提前用 M.I.B. 做好完整原厂备份后实车测试反馈 |
-| **欧版同源评估样本** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_ER_AU37x_P5089`**（MU1326） | 📋 **仅完成离线只读可行性评估**，确认与国行 P0916 高度同源（同为经典 Tegra MHI2、`uap0` 与 AirPlay `210.81`，核心架构可直接复用）；但尚未开始正式移植与实车验证，具体适配计划未定（无 ETA） |
-| **欧版早支评估样本** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_ER_AUG22_K3346` / `K3344`**（MU1438） | 📋 **仅完成离线只读可行性评估**，确认共享 Tegra MHI2、`uap0` 与 AirPlay `210.81` 底座且 `K3344`/`K3346` 核心二进制一致，但属较早分支、系统集成层需中轻度跨分支适配；目前尚未开工，适配计划未定（无 ETA） |
-| **其他经典 Tegra MHI2** | 同平台其他地区或车型固件（如 `MHI2_ER_*`、`MHI2_US_*`、`MHI2_CN_AUG22_*`、`MHI2_CN_AU57x_*` 等） | ⏳ **适配未定（无 ETA）** |
+| **国行 AU37x（8V A3/S3/RS3）** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU37x_P0916`**（MU0916）及同源白名单 **`MHI2_CN_AU37x_P1003`**（MU0916） | ✅ **正式支持（[`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0)）**：`MHI2-Wireless-CarPlay-v1.0.0-P0916-P1003.zip`（`P1003` 离线逐字节核验 5 份核心程序 100% 一致，严格执行三份原厂 SHA-1 门禁） |
+| **国行 AUG22（B9 A4L/A5/Q5、4M Q7）** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AUG22_K0730`**（MU0729 / `052PROD`） | ✅ **正式支持（[`v1.0.0`](https://github.com/emotional-lau/Audi-MHI2-Wireless-CarPlay/releases/tag/v1.0.0)）**：`MHI2-Wireless-CarPlay-v1.0.0-K0730-052PROD.zip`（中控 `1024×480` 实车点亮全通过；不含 `053PROD`） |
+| **国行 AU57x（C7.5 A6L/A7）** | 奥迪经典 Harman MHI2（NVIDIA Tegra，QNX 6.5 ARM32）：**`MHI2_CN_AU57x_K1006_2`**（MU1005） | 🧪 **社区实验测试中**：已发布独立实验 Pre-release，待实车测试收口后合入后续正式版 |
+| **欧版 EU 固件（AU57x / AUG22）** | **`MHI2_ER_AU57x_K3663`**（MU1425）、**`MHI2_ER_AUG22_K3344 / K3346`**（MU1438） | 🧪 **社区实验测试中**：均已发布独立实验 Pre-release，待测试结束后于后续正式版加入 EU 固件支持 |
+| **欧版同源评估样本** | **`MHI2_ER_AU37x_P5089`**（MU1326） | 📋 仅完成离线只读可行性评估，尚未开工 |
+| **其他经典 Tegra MHI2** | 同平台其他地区或车型固件（如其他 `MHI2_ER_*`、`MHI2_US_*` 等） | ⏳ **适配未定（无 ETA，欢迎社区 Fork / PR）** |
 | **非经典 MHI2 平台** | 高通 `MHI2Q_*`、早期 `MHIG_*`、Technisat/Preh `MST2_*`、下一代 `MH2P_*` | ❌ **不支持（架构完全不同）** |
 
 > [!NOTE]
